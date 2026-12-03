@@ -1,0 +1,65 @@
+{
+  "titulo": "Manual Técnico Interactivo para Detección y Corrección de Fallas en Software",
+  "institucion": "Unidad Educativa Particular Cristiana Del Salvador",
+  "institucionCorta": "UEPCDS",
+  "conocidaComo": "Palabra de Dios",
+  "lema": "Preparando niños, adolescentes y jóvenes para toda buena obra",
+  "lemaCita": "2da Timoteo 3:17",
+  "autora": "Angelyn Lizbeth Lemos Rodríguez",
+  "curso": "3ro de Bachillerato Técnico en Informática",
+  "paralelo": "A",
+  "especialidad": "Informática (TICS)",
+  "asesora": "Ing. Vanessa Cedeño Rodríguez",
+  "ubicacion": "Esmeraldas – Ecuador",
+  "periodo": "2026 – 2027",
+  "fechaLimite": "15 de diciembre de 2026",
+  "tipoTrabajo": "Proyecto de grado previo a la obtención del título de Bachillerato Técnico en Informática (TICS)",
+  "lineaInvestigacion": "Análisis de fallas de software en los equipos informáticos de la UEPCDS: causas, detección y corrección",
+  "campoAccion": "TIC — Soporte técnico y diagnóstico de fallas de software",
+  "destinatarios": "Docentes de la institución; secundariamente estudiantes de la especialidad de Informática",
+  "objetivoGeneral": "Desarrollar un manual técnico interactivo para la identificación y corrección básica de fallas en el software de los equipos informáticos de la Unidad Educativa Particular Cristiana Del Salvador (UEPCDS).",
+  "objetivosEspecificos": [
+    "Organizar contenidos técnicos mediante recursos interactivos que permitan una consulta sencilla y favorezcan el aprendizaje sobre el funcionamiento adecuado del software.",
+    "Generar una versión digital del manual en formato PDF que permita al personal de la UEPCDS consultar de manera práctica las soluciones propuestas y mejorar la atención de problemas básicos relacionados con el software.",
+    "Proporcionar procedimientos e instrucciones claras para la identificación y la atención básica de las fallas de software más comunes que se presenten en la institución."
+  ],
+  "categorias": [
+    {
+      "id": "so",
+      "nombre": "Sistema operativo",
+      "ejemplos": "Lentitud del equipo, errores al iniciar, fallas en la instalación de actualizaciones",
+      "acciones": "Reiniciar el equipo y ejecutar el solucionador de problemas de Windows Update"
+    },
+    {
+      "id": "of",
+      "nombre": "Programas de oficina",
+      "ejemplos": "Word, Excel o PowerPoint que no responden, se cierran inesperadamente o no abren archivos",
+      "acciones": "Reiniciar la aplicación y utilizar la herramienta de reparación de Office (rápida o en línea)"
+    },
+    {
+      "id": "av",
+      "nombre": "Antivirus y seguridad",
+      "ejemplos": "Protección en tiempo real desactivada, definiciones desactualizadas o alertas de amenazas",
+      "acciones": "Revisar el estado en «Seguridad de Windows», actualizar la protección y ejecutar un análisis"
+    },
+    {
+      "id": "ic",
+      "nombre": "Incompatibilidad y configuración",
+      "ejemplos": "Aplicaciones que no funcionan correctamente entre sí o con configuraciones incorrectas",
+      "acciones": "Verificar versiones y requisitos, revisar la configuración y consultar al soporte técnico"
+    }
+  ],
+  "flujoAtencion": [
+    { "paso": 0, "titulo": "INICIO", "detalle": "El usuario detecta una falla o un mensaje de error" },
+    { "paso": 1, "titulo": "Identificar el síntoma", "detalle": "Anotar el mensaje de error" },
+    { "paso": 2, "titulo": "Clasificar la falla", "detalle": "Sistema operativo / programas de oficina / antivirus y seguridad / incompatibilidad" },
+    { "paso": 3, "titulo": "Consultar la ficha técnica", "detalle": "Escanear el código QR del recurso de apoyo" },
+    { "paso": 4, "titulo": "Aplicar el procedimiento", "detalle": "Atención básica paso a paso" },
+    { "paso": 5, "titulo": "¿Se resolvió la falla?", "detalle": "SÍ: registrar el caso y aplicar prevención · NO: escalar al soporte técnico especializado" }
+  ],
+  "referenciasAcademicas": [
+    "Tanenbaum, A. y Bos, H. (2015). Modern Operating Systems.",
+    "Sommerville, I. (2011). Ingeniería de software.",
+    "ISO/IEC 25010:2011 — Usabilidad como característica de calidad del software."
+  ]
+}

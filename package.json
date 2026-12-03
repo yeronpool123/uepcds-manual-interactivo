@@ -1,0 +1,18 @@
+{
+  "name": "uepcds-manual-interactivo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Manual Técnico Interactivo para Detección y Corrección de Fallas en Software — UEPCDS",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "vite": "^5.4.11"
+  }
+}

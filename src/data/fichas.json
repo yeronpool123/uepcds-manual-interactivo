@@ -1,0 +1,382 @@
+{
+  "fichas": [
+    {
+      "codigo": "FT-SO-01",
+      "categoria": "so",
+      "falla": "Lentitud general del equipo",
+      "descripcion": "El equipo tarda demasiado en iniciar Windows, abrir programas o responder a las acciones del usuario. Es una de las fallas de software más frecuentes en las computadoras de la institución y, en la mayoría de los casos, admite solución guiada.",
+      "causas": [
+        "El disco de almacenamiento está casi lleno (supera el 90 % de su capacidad).",
+        "Demasiadas aplicaciones configuradas para ejecutarse al iniciar el sistema.",
+        "El sistema operativo o las aplicaciones no están actualizados.",
+        "Presencia de software malicioso que consume recursos del equipo.",
+        "Muchas aplicaciones abiertas al mismo tiempo o sesiones de usuario sin cerrar."
+      ],
+      "procedimiento": [
+        "Guarda tu trabajo y reinicia el equipo: reiniciar cierra procesos bloqueados y libera memoria.",
+        "Verifica el espacio libre del disco: abre Configuración > Sistema > Almacenamiento. Si el disco supera el 90 % de uso, elimina o mueve archivos innecesarios (descargas, vídeos y archivos temporales).",
+        "Cierra las aplicaciones que no estés usando, incluidas las que aparecen en el área de notificación (junto al reloj).",
+        "Controla los programas de inicio: presiona Ctrl + Mayús + Esc para abrir el Administrador de tareas, ve a la pestaña «Aplicaciones de inicio» y deshabilita las que no necesites al arrancar.",
+        "Ejecuta un análisis de antivirus (ver ficha FT-AV-03) para descartar software malicioso.",
+        "Instala las actualizaciones pendientes de Windows (ver ficha FT-SO-03)."
+      ],
+      "recurso": {
+        "titulo": "Solucionador de problemas de Windows Update (Microsoft)",
+        "url": "https://support.microsoft.com/es-ve/help/4027322/windows-update-troubleshooter"
+      },
+      "soporte": "Solicita soporte técnico si la lentitud persiste después de reiniciar, liberar disco y ejecutar el análisis de antivirus, o si el equipo tiene menos de 4 GB de memoria y el trabajo académico lo exige.",
+      "prevencion": [
+        "Mantener al menos 15 % del disco libre.",
+        "Reiniciar el equipo al menos una vez por semana.",
+        "No instalar programas innecesarios ni acumular archivos en el disco del sistema."
+      ],
+      "captura": "captura-so01-almacenamiento.png",
+      "fuente": "https://support.microsoft.com/es-ve/help/4027322/windows-update-troubleshooter"
+    },
+    {
+      "codigo": "FT-SO-02",
+      "categoria": "so",
+      "falla": "Errores al iniciar el sistema operativo",
+      "descripcion": "El equipo no llega al escritorio de Windows o muestra mensajes de error al arrancar. Antes de aplicar cualquier procedimiento, anota el mensaje de error exacto: ese texto es la evidencia que necesita el soporte técnico si el caso escala.",
+      "causas": [
+        "Actualización de Windows interrumpida o instalada de forma incorrecta.",
+        "Un programa o controlador instalado recientemente interfiere con el arranque.",
+        "Apagado inesperado del equipo que dejó archivos del sistema inconsistentes.",
+        "Disco de almacenamiento con sectores dañados."
+      ],
+      "procedimiento": [
+        "ADVERTENCIA DE RESPALDO: antes de aplicar cambios, si es posible accede al equipo y respalda la información importante en una memoria USB o en la nube.",
+        "Reinicia el equipo de forma completa (Inicio > Encendido > Reiniciar) y observa si el error se repite.",
+        "Anota el mensaje de error o código exacto que aparece en pantalla.",
+        "Si el error persiste, fuerza el ingreso al entorno de recuperación: enciende el equipo y, al ver el logo del fabricante, mantén presionado el botón de encendido para interrumpir el arranque; repítelo dos veces y Windows ingresará a «Reparación automática».",
+        "En el entorno de recuperación elige «Solucionar problemas» > «Opciones avanzadas» > «Reparación de inicio» y sigue el asistente.",
+        "Si el equipo inicia pero de forma inestable, entra en «Modo seguro» (Configuración > Sistema > Recuperación > Inicio avanzado) y desinstala el último programa instalado."
+      ],
+      "recurso": {
+        "titulo": "Reparación de inicio de Windows (asistente de recuperación)",
+        "url": "https://support.microsoft.com/es-ve/help/4027322/windows-update-troubleshooter"
+      },
+      "soporte": "Solicita soporte técnico de inmediato si la Reparación de inicio no resuelve el error, si el mensaje menciona el disco duro, o si el equipo no enciende en absoluto: no intentes formatear ni reinstalar por tu cuenta.",
+      "prevencion": [
+        "No apagar el equipo directamente con el botón de encendido mientras Windows actualiza.",
+        "Mantener Windows actualizado y respaldar la información de forma periódica."
+      ],
+      "captura": "captura-so02-error-arranque.png",
+      "fuente": "https://support.microsoft.com/es-ve/help/4027322/windows-update-troubleshooter"
+    },
+    {
+      "codigo": "FT-SO-03",
+      "categoria": "so",
+      "falla": "Fallas en la instalación de actualizaciones (Windows Update)",
+      "descripcion": "Windows no descarga o no instala las actualizaciones, muestra códigos de error en Windows Update o queda atascado en un porcentaje. Un sistema sin actualizar es más vulnerable y menos compatible con las aplicaciones de oficina.",
+      "causas": [
+        "Falta de espacio en el disco para descargar y descomprimir la actualización.",
+        "Archivos temporales de Windows Update dañados.",
+        "Interrupción de la conexión a Internet durante la descarga.",
+        "Componentes del servicio de actualización detenidos o con errores."
+      ],
+      "procedimiento": [
+        "Guarda tu trabajo y reinicia el equipo antes de volver a intentar la actualización.",
+        "Verifica que hay espacio libre suficiente en el disco (Configuración > Sistema > Almacenamiento).",
+        "Ejecuta el solucionador de problemas de Windows Update: Configuración > Sistema > Solucionar problemas > Otros solucionadores de problemas > Windows Update > Ejecutar.",
+        "Sigue las instrucciones del asistente y aplica las correcciones que proponga; al finalizar, reinicia el equipo.",
+        "Vuelve a buscar actualizaciones: Configuración > Windows Update > Buscar actualizaciones.",
+        "Ten en cuenta: Windows 10 dejó de recibir soporte el 14 de octubre de 2025. Si el equipo usa Windows 10, planifica con el soporte técnico la actualización a una versión con soporte vigente."
+      ],
+      "recurso": {
+        "titulo": "Solucionador de problemas de Windows Update (Microsoft)",
+        "url": "https://support.microsoft.com/es-ve/help/4027322/windows-update-troubleshooter"
+      },
+      "soporte": "Solicita soporte técnico si el solucionador no corrige el error, si el código de error se repite en varias oportunidades, o si el equipo permanece en Windows 10 sin soporte.",
+      "prevencion": [
+        "Reiniciar el equipo de forma periódica para permitir que las actualizaciones terminen de instalarse.",
+        "No interrumpir el equipo mientras instala actualizaciones."
+      ],
+      "captura": "captura-so03-windows-update.png",
+      "fuente": "https://support.microsoft.com/es-ve/help/4027322/windows-update-troubleshooter"
+    },
+    {
+      "codigo": "FT-OF-01",
+      "categoria": "of",
+      "falla": "Word, Excel o PowerPoint no responde",
+      "descripcion": "La aplicación de Office se congela, muestra «(No responde)» en la barra de título o tarda demasiado en abrir un documento. Esta es la ficha modelo FT-OF-01 del Anexo A y aplica al conjunto Word, Excel y PowerPoint.",
+      "causas": [
+        "La aplicación quedó en un estado inconsistente tras un cierre abrupto.",
+        "Un complemento (add-in) instalado interfiere con el funcionamiento.",
+        "El archivo que se intenta abrir es demasiado grande o está dañado.",
+        "Falta de actualizaciones del producto de Office.",
+        "Recursos del equipo insuficientes por muchas aplicaciones abiertas."
+      ],
+      "procedimiento": [
+        "Guarda el trabajo pendiente si la aplicación lo permite y ciérrala. Si no responde, ciérrala con el Administrador de tareas (Ctrl + Mayús + Esc) > selecciona la aplicación > «Finalizar tarea».",
+        "Reinicia el equipo y vuelve a abrir la aplicación: esto descarta procesos bloqueados.",
+        "Repara el producto de Office: haz clic derecho sobre el botón Inicio > «Aplicaciones y características» (o «Aplicaciones instaladas»).",
+        "Selecciona el producto de Microsoft Office instalado > «Modificar».",
+        "Elige primero «Reparación rápida» y sigue las instrucciones en pantalla.",
+        "Si el problema persiste, repite los pasos anteriores y elige «Reparación en línea», que es más completa y requiere conexión a Internet.",
+        "Reinicia el equipo si el sistema lo solicita al terminar la reparación."
+      ],
+      "recurso": {
+        "titulo": "Reparar una aplicación de Office (Microsoft)",
+        "url": "https://support.microsoft.com/topic/7821d4b6-7c1d-4205-aa0e-a6b40c5bb88b"
+      },
+      "soporte": "Solicita soporte técnico si después de la Reparación en línea la aplicación sigue sin responder, o si el problema se presenta en varios equipos de la misma aula.",
+      "prevencion": [
+        "Mantener Office actualizado (Archivo > Cuenta > Opciones de actualización > Actualizar ahora).",
+        "Cerrar las aplicaciones correctamente, sin forzar el apagado del equipo.",
+        "Guardar los documentos con frecuencia y en ubicaciones confiables."
+      ],
+      "captura": "captura-of01-reparacion-office.png",
+      "fuente": "https://support.microsoft.com/topic/7821d4b6-7c1d-4205-aa0e-a6b40c5bb88b"
+    },
+    {
+      "codigo": "FT-OF-02",
+      "categoria": "of",
+      "falla": "La aplicación de Office se cierra inesperadamente",
+      "descripcion": "Word, Excel o PowerPoint se cierran solos en medio del trabajo, con o sin mensaje de error. El riesgo principal es la pérdida del documento en edición, por lo que el procedimiento prioriza la recuperación del archivo.",
+      "causas": [
+        "Un complemento (add-in) instalado recientemente provoca el cierre.",
+        "La versión de Office no está actualizada y presenta un defecto conocido.",
+        "El documento que se edita está dañado.",
+        "Instalación de Office con archivos dañados."
+      ],
+      "procedimiento": [
+        "Al volver a abrir la aplicación, usa el panel «Recuperación de documentos» que aparece a la izquierda para rescatar la última versión guardada del archivo.",
+        "Abre la aplicación en Modo seguro para descartar complementos: mantén presionada la tecla Ctrl al abrir Word/Excel/PowerPoint y acepta el aviso de modo seguro.",
+        "Si en Modo seguro la aplicación funciona, desactiva los complementos: Archivo > Opciones > Complementos > en «Administrar» elige «Complementos COM» > Ir > desmarca los complementos uno por uno y reinicia la aplicación para identificar al responsable.",
+        "Actualiza Office: Archivo > Cuenta > Opciones de actualización > «Actualizar ahora».",
+        "Si el cierre continúa, ejecuta la reparación del producto de Office según la ficha FT-OF-01 (Reparación rápida y, si persiste, Reparación en línea)."
+      ],
+      "recurso": {
+        "titulo": "Reparar una aplicación de Office (Microsoft)",
+        "url": "https://support.microsoft.com/topic/7821d4b6-7c1d-4205-aa0e-a6b40c5bb88b"
+      },
+      "soporte": "Solicita soporte técnico si el cierre inesperado se repite aunque hayas desactivado los complementos y ejecutado la Reparación en línea, o si ocurre en más de un equipo.",
+      "prevencion": [
+        "No instalar complementos de fuentes no confiables.",
+        "Mantener Office y Windows actualizados.",
+        "Guardar los documentos con «Autoguardado» activado cuando se trabaja con archivos en OneDrive."
+      ],
+      "captura": "captura-of02-recuperacion-documentos.png",
+      "fuente": "https://support.microsoft.com/topic/7821d4b6-7c1d-4205-aa0e-a6b40c5bb88b"
+    },
+    {
+      "codigo": "FT-OF-03",
+      "categoria": "of",
+      "falla": "No se puede abrir un archivo de Office",
+      "descripcion": "El documento, hoja de cálculo o presentación no abre, muestra un mensaje de formato no válido o se ve con caracteres ilegibles. Suele deberse a un archivo dañado, a una extensión incorrecta o a un formato antiguo.",
+      "causas": [
+        "El archivo está dañado por un descarga incompleta, un apagado o una memoria USB defectuosa.",
+        "La extensión del archivo no corresponde a su contenido real (ejemplo: un documento renombrado con extensión .xlsx).",
+        "El archivo usa un formato antiguo incompatible con la versión instalada de Office.",
+        "El archivo se guarda en una ubicación con permisos restringidos."
+      ],
+      "procedimiento": [
+        "Identifica la extensión real del archivo: clic derecho sobre el archivo > «Propiedades» y verifica el campo «Tipo».",
+        "Abre la aplicación (Word/Excel/PowerPoint) primero y luego usa Archivo > Abrir > Examinar para abrir el archivo desde dentro de la aplicación, no con doble clic.",
+        "Si el archivo no abre, en el cuadro de diálogo Abrir selecciona el archivo, haz clic en la flecha junto al botón «Abrir» y elige «Abrir y reparar» > «Reparar».",
+        "Si la reparación no funciona, repite el paso anterior y elige «Recuperar texto de cualquier archivo» (disponible en Word).",
+        "Prueba con una copia del archivo guardada en otra ubicación (escritorio o una carpeta local) para descartar problemas de la memoria USB o de la red.",
+        "Si el archivo era de un formato antiguo (.doc, .xls, .ppt), ábrelo desde la aplicación correspondiente y guárdalo con «Guardar como» en el formato moderno (.docx, .xlsx, .pptx)."
+      ],
+      "recurso": {
+        "titulo": "Reparar una aplicación de Office (Microsoft)",
+        "url": "https://support.microsoft.com/topic/7821d4b6-7c1d-4205-aa0e-a6b40c5bb88b"
+      },
+      "soporte": "Solicita soporte técnico si el archivo es irrecuperable y contiene información académica importante: indica de dónde provenía el archivo y qué mensaje de error mostró.",
+      "prevencion": [
+        "Guardar copias importantes en OneDrive o en una memoria USB verificada.",
+        "Expulsar correctamente las memorias USB antes de retirarlas.",
+        "No cambiar manualmente la extensión de los archivos."
+      ],
+      "captura": "captura-of03-abrir-y-reparar.png",
+      "fuente": "https://support.microsoft.com/topic/7821d4b6-7c1d-4205-aa0e-a6b40c5bb88b"
+    },
+    {
+      "codigo": "FT-OF-04",
+      "categoria": "of",
+      "falla": "Microsoft Office en general falla en todo el equipo",
+      "descripcion": "Varias aplicaciones de la suite (Word, Excel y PowerPoint a la vez) presentan errores, no se instalan correctamente o ninguna responde. Cuando el problema afecta a toda la suite, la solución es la reparación completa del producto.",
+      "causas": [
+        "La instalación de Office tiene archivos de programa dañados.",
+        "Una actualización de Windows incompleta afectó a los componentes compartidos de Office.",
+        "Restos de una instalación anterior de Office entran en conflicto con la actual."
+      ],
+      "procedimiento": [
+        "Guarda tu trabajo y reinicia el equipo.",
+        "Ejecuta la Reparación en línea: clic derecho en Inicio > «Aplicaciones y características» > selecciona Microsoft Office > «Modificar» > «Reparación en línea» > «Reparar». Esta opción requiere conexión a Internet y tarda más que la reparación rápida.",
+        "Sigue las instrucciones del asistente y reinicia el equipo al terminar.",
+        "Verifica que Windows esté actualizado (Configuración > Windows Update) y reinicia si se instalaron actualizaciones.",
+        "Si el problema persiste, desinstala Office (Aplicaciones y características > Microsoft Office > Desinstalar) y reinicia el equipo.",
+        "Solicita al soporte técnico institucional la reinstalación de Office con la licencia correspondiente: la reinstalación requiere credenciales de licencia que administra el personal especializado."
+      ],
+      "recurso": {
+        "titulo": "Reparar una aplicación de Office (Microsoft)",
+        "url": "https://support.microsoft.com/topic/7821d4b6-7c1d-4205-aa0e-a6b40c5bb88b"
+      },
+      "soporte": "Solicita soporte técnico para la reinstalación de Office: la licencia y las credenciales de instalación son administradas por el personal especializado de la institución.",
+      "prevencion": [
+        "No desinstalar componentes de Office por cuenta propia.",
+        "Mantener Windows y Office actualizados en los equipos del laboratorio."
+      ],
+      "captura": "captura-of04-reparacion-en-linea.png",
+      "fuente": "https://support.microsoft.com/topic/7821d4b6-7c1d-4205-aa0e-a6b40c5bb88b"
+    },
+    {
+      "codigo": "FT-AV-01",
+      "categoria": "av",
+      "falla": "Protección en tiempo real desactivada",
+      "descripcion": "Seguridad de Windows o el antivirus instalado muestra un aviso de que la protección en tiempo real está desactivada. En ese estado el equipo queda expuesto a virus y software malicioso mientras se usa Internet o memorias USB.",
+      "causas": [
+        "La protección fue desactivada manualmente y nunca se reactivó.",
+        "Otro programa de seguridad o una aplicación de terceros entró en conflicto con el antivirus.",
+        "Un software malicioso desactivó deliberadamente la protección.",
+        "El servicio del antivirus se detuvo tras una actualización fallida."
+      ],
+      "procedimiento": [
+        "Abre «Seguridad de Windows»: Inicio > Configuración > Privacidad y seguridad > Seguridad de Windows > Abrir Seguridad de Windows.",
+        "Entra en «Protección antivirus y contra amenazas» y revisa el estado que muestra el panel.",
+        "Si la protección en tiempo real está desactivada, pulsa «Administrar la configuración» y activa el interruptor «Protección en tiempo real».",
+        "Verifica que también queden activadas la «Protección contra software potencialmente no deseado» y la «Protección en la nube».",
+        "Ejecuta de inmediato un «Análisis rápido» para comprobar que el equipo está limpio.",
+        "Si el interruptor se desactiva solo después de activarlo, ejecuta un análisis completo (ficha FT-AV-03) y consulta al soporte técnico: puede tratarse de software malicioso activo."
+      ],
+      "recurso": {
+        "titulo": "Microsoft Defender, el antivirus de Windows (INCIBE)",
+        "url": "https://www.incibe.es/ciudadania/blog/microsoft-defender-el-antivirus-de-windows-tu-servicio"
+      },
+      "soporte": "Solicita soporte técnico si la protección no puede activarse, si se desactiva sola repetidamente, o si el equipo cuenta con otro antivirus que genera conflicto.",
+      "prevencion": [
+        "Verificar semanalmente el estado de la protección en Seguridad de Windows.",
+        "No instalar dos antivirus a la vez en el mismo equipo.",
+        "Analizar toda memoria USB antes de abrir su contenido."
+      ],
+      "captura": "captura-av01-proteccion-tiempo-real.png",
+      "fuente": "https://www.incibe.es/ciudadania/blog/microsoft-defender-el-antivirus-de-windows-tu-servicio"
+    },
+    {
+      "codigo": "FT-AV-02",
+      "categoria": "av",
+      "falla": "Definiciones de protección desactualizadas",
+      "descripcion": "El antivirus funciona pero muestra un aviso amarillo o rojo de que las definiciones (la base de datos de virus conocidos) están desactualizadas. Un antivirus con definiciones viejas no reconoce las amenazas nuevas.",
+      "causas": [
+        "El equipo lleva mucho tiempo sin conectarse a Internet o sin reiniciarse.",
+        "Las actualizaciones de Seguridad de Windows fallan por falta de espacio en disco.",
+        "Windows Update está fallando y con él las actualizaciones de seguridad (ver ficha FT-SO-03).",
+        "La fecha y hora del equipo son incorrectas y afectan la descarga."
+      ],
+      "procedimiento": [
+        "Abre Seguridad de Windows > «Protección antivirus y contra amenazas».",
+        "En la sección «Actualizaciones de antivirus», pulsa «Buscar actualizaciones» (o «Protección contra virus y amenazas > Buscar actualizaciones»).",
+        "Espera a que termine la descarga e instalación de las definiciones; el panel debe cambiar a color verde.",
+        "Si la búsqueda falla, abre Configuración > Windows Update > «Buscar actualizaciones» e instala todo lo pendiente; reinicia el equipo.",
+        "Comprueba que la fecha y la hora del equipo sean correctas (Configuración > Hora e idioma > activar «Establecer la hora automáticamente»).",
+        "Al terminar, ejecuta un «Análisis rápido» para confirmar la protección."
+      ],
+      "recurso": {
+        "titulo": "Microsoft Defender, el antivirus de Windows (INCIBE)",
+        "url": "https://www.incibe.es/ciudadania/blog/microsoft-defender-el-antivirus-de-windows-tu-servicio"
+      },
+      "soporte": "Solicita soporte técnico si las definiciones no se actualizan después de aplicar el procedimiento completo, o si el equipo no puede conectarse a Internet.",
+      "prevencion": [
+        "Conectar los equipos del laboratorio a Internet con frecuencia para que las definiciones se renueven.",
+        "No desactivar Windows Update."
+      ],
+      "captura": "captura-av02-definiciones.png",
+      "fuente": "https://www.incibe.es/ciudadania/blog/microsoft-defender-el-antivirus-de-windows-tu-servicio"
+    },
+    {
+      "codigo": "FT-AV-03",
+      "categoria": "av",
+      "falla": "Alertas de amenazas detectadas",
+      "descripcion": "El antivirus muestra una alerta de que se detectó una amenaza (virus, spyware u otro software malicioso) en el equipo. La regla básica: no ignorar la alerta y no abrir archivos que el antivirus haya marcado o puesto en cuarentena.",
+      "causas": [
+        "Se abrió un archivo adjunto o descarga infectada (correos, memorias USB, páginas no confiables).",
+        "Software instalado desde fuentes no oficiales que trae programas no deseados.",
+        "La protección estuvo desactivada durante un periodo de uso (ver ficha FT-AV-01)."
+      ],
+      "procedimiento": [
+        "No cierres la alerta ni reinicies sin leerla: anota el nombre de la amenaza y del archivo afectado.",
+        "Abre Seguridad de Windows > «Protección antivirus y contra amenazas» > «Historial de protección» para ver las amenazas detectadas.",
+        "Aplica la acción recomendada para cada amenaza (cuarentena, eliminación o permitir solo si es un archivo académico que conoces y confías).",
+        "Ejecuta un «Análisis completo» desde «Opciones de análisis» > «Análisis completo» > «Escanear ahora»; puede tardar entre 30 minutos y varias horas, planifícalo al final de la jornada.",
+        "Desconecta temporalmente las memorias USB del equipo durante el análisis.",
+        "Cuando el análisis termine sin amenazas, verifica que la protección en tiempo real esté activa (ficha FT-AV-01) y las definiciones actualizadas (ficha FT-AV-02)."
+      ],
+      "recurso": {
+        "titulo": "Microsoft Defender, el antivirus de Windows (INCIBE)",
+        "url": "https://www.incibe.es/ciudadania/blog/microsoft-defender-el-antivirus-de-windows-tu-servicio"
+      },
+      "soporte": "Solicita soporte técnico si el análisis completo detecta amenazas que no puede eliminar, si el equipo muestra conductas sospechosas persistentes (ventanas que se abren solas, archivos que desaparecen), o si se perdió información.",
+      "prevencion": [
+        "Analizar toda memoria USB antes de abrirla.",
+        "Descargar programas únicamente desde sitios oficiales.",
+        "Mantener la protección en tiempo real y las definiciones siempre al día."
+      ],
+      "captura": "captura-av03-historial-proteccion.png",
+      "fuente": "https://www.incibe.es/ciudadania/blog/microsoft-defender-el-antivirus-de-windows-tu-servicio"
+    },
+    {
+      "codigo": "FT-IC-01",
+      "categoria": "ic",
+      "falla": "Aplicación incompatible con el sistema o con otras aplicaciones",
+      "descripcion": "Un programa se instala pero no inicia, se cierra al arrancar o funciona mal porque no es compatible con la versión del sistema operativo o entra en conflicto con otra aplicación instalada.",
+      "causas": [
+        "La aplicación exige una versión de Windows o de hardware que el equipo no cumple.",
+        "La aplicación es antigua y no fue diseñada para la versión actual de Windows.",
+        "Dos aplicaciones instaladas entran en conflicto entre sí.",
+        "El sistema operativo no recibe soporte (ejemplo: Windows 10, fuera de soporte desde el 14 de octubre de 2025)."
+      ],
+      "procedimiento": [
+        "Verifica los requisitos de la aplicación (versión de Windows, memoria y disco exigidos) y compáralos con los del equipo (Configuración > Sistema > Acerca de).",
+        "Si la aplicación es antigua, prueba el modo compatibilidad: clic derecho sobre el acceso directo > «Propiedades» > pestaña «Compatibilidad» > marca «Ejecutar este programa en modo de compatibilidad para» y elige una versión anterior de Windows.",
+        "Marca también «Ejecutar como administrador» en la misma pestaña y aplica los cambios.",
+        "Actualiza la aplicación a su última versión desde su sitio oficial: las versiones nuevas suelen resolver la incompatibilidad.",
+        "Si apareció el conflicto tras instalar un programa nuevo, desinstala el programa recién agregado (Configuración > Aplicaciones > Aplicaciones instaladas) y comprueba si la otra aplicación vuelve a funcionar.",
+        "Si el equipo sigue en Windows 10 sin soporte, informa al soporte técnico para planificar la actualización del sistema."
+      ],
+      "recurso": {
+        "titulo": "Estándares de aprendizaje de Bachillerato Técnico (MINEDUC)",
+        "url": "https://educacion.gob.ec/wp-content/plugins/download-monitor/download.php?id=14467"
+      },
+      "soporte": "Solicita soporte técnico cuando la aplicación sea necesaria para clases y no funcione ni en modo compatibilidad, o cuando la solución exija cambiar la versión del sistema operativo.",
+      "prevencion": [
+        "Verificar los requisitos de todo programa antes de instalarlo en los equipos del laboratorio.",
+        "Instalar software únicamente desde fuentes oficiales y con autorización del docente."
+      ],
+      "captura": "captura-ic01-modo-compatibilidad.png",
+      "fuente": "https://educacion.gob.ec/wp-content/plugins/download-monitor/download.php?id=14467"
+    },
+    {
+      "codigo": "FT-IC-02",
+      "categoria": "ic",
+      "falla": "Configuración incorrecta del sistema o de una aplicación",
+      "descripcion": "La aplicación funciona pero con conductas erróneas: idioma equivocado, zona horaria mal configurada, archivos que se abren con el programa incorrecto o ajustes alterados que impiden el trabajo normal.",
+      "causas": [
+        "Un usuario alteró la configuración regional (idioma, fecha, hora o zona horaria).",
+        "Los tipos de archivo quedaron asociados al programa incorrecto.",
+        "Una actualización o instalación cambió los ajustes predeterminados de la aplicación.",
+        "Configuración del navegador alterada (página de inicio, motor de búsqueda, ventanas emergentes)."
+      ],
+      "procedimiento": [
+        "Identifica qué ajuste está alterado comparando la conducta actual con el funcionamiento esperado descrito por el docente.",
+        "Corrige la configuración regional: Configuración > Hora e idioma > Idioma y región; verifica idioma español, zona horaria «Guayaquil (UTC-5)» y la activación de la hora automática.",
+        "Corrige la apertura de archivos: clic derecho sobre el archivo > «Abrir con» > «Elegir otra aplicación» > selecciona el programa correcto y marca «Siempre».",
+        "Restaura los valores predeterminados de la aplicación afectada: busca en su menú la opción «Restablecer» o «Restaurar valores predeterminados» (en el navegador: Configuración > «Restablecer la configuración a los valores predeterminados»).",
+        "ADVERTENCIA DE RESPALDO: antes de restablecer configuraciones, respalda la información importante del equipo y de la aplicación.",
+        "Si el ajuste vuelve a alterarse sin intervención del usuario, ejecuta un análisis de antivirus (ficha FT-AV-03) y reporta el caso al soporte técnico."
+      ],
+      "recurso": {
+        "titulo": "Centro de ayuda de Canva — crear un código QR",
+        "url": "https://www.canva.com/es_co/help/create-qr-code/"
+      },
+      "soporte": "Solicita soporte técnico si la configuración se altera de forma repetida, si varios equipos presentan la misma alteración, o si el restablecimiento exige permisos de administrador.",
+      "prevencion": [
+        "No modificar la configuración regional ni las asociaciones de archivo sin autorización.",
+        "Cada usuario debe trabajar con su propia cuenta, sin alterar la configuración global del equipo."
+      ],
+      "captura": "captura-ic02-configuracion-regional.png",
+      "fuente": "https://www.canva.com/es_co/help/create-qr-code/"
+    }
+  ]
+}

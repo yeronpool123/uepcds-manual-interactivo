@@ -1,0 +1,51 @@
+{
+  "titulo": "Glosario de términos",
+  "origen": "Anexo E de la memoria técnica (Tabla A5)",
+  "terminos": [
+    {
+      "termino": "Antivirus",
+      "definicion": "Programa de seguridad que protege el equipo informático contra software malicioso (virus, spyware y otras amenazas). En los equipos con Windows, Microsoft Defender actúa como antivirus integrado y se administra desde «Seguridad de Windows».",
+      "nota": "Término aclarado en nota al pie de la memoria técnica."
+    },
+    {
+      "termino": "Canva",
+      "definicion": "Plataforma digital de diseño gráfico en línea, utilizada en su versión gratuita para elaborar el manual técnico en formato PDF del proyecto de grado.",
+      "nota": "Término aclarado en nota al pie de la memoria técnica."
+    },
+    {
+      "termino": "Código QR",
+      "definicion": "Código de barras bidimensional que almacena información (por ejemplo, un enlace web) y se lee al escanearlo con la cámara de un teléfono inteligente. En este manual enlaza cada ficha con su recurso de apoyo oficial.",
+      "nota": "Término aclarado en nota al pie de la memoria técnica."
+    },
+    {
+      "termino": "Diagnóstico",
+      "definicion": "Proceso de identificar y evaluar una falla: observar el síntoma, anotar el mensaje de error, clasificar la categoría del problema y determinar su causa antes de aplicar una corrección.",
+      "nota": ""
+    },
+    {
+      "termino": "Falla de software",
+      "definicion": "Mal funcionamiento o error que se presenta en los programas o en el sistema operativo de un equipo informático y que impide o dificulta la ejecución normal de las tareas académicas o administrativas.",
+      "nota": ""
+    },
+    {
+      "termino": "Mantenimiento correctivo",
+      "definicion": "Conjunto de acciones que se aplican para corregir una falla ya presente en el equipo, como la reparación de una aplicación o la eliminación de una amenaza detectada.",
+      "nota": ""
+    },
+    {
+      "termino": "PDF",
+      "definicion": "Formato portátil de documento que conserva el diseño, las imágenes y los códigos QR de forma idéntica en cualquier equipo o impresora. El manual del proyecto se distribuye en este formato.",
+      "nota": ""
+    },
+    {
+      "termino": "Sistema operativo",
+      "definicion": "Software principal del equipo que administra el hardware y permite que los demás programas funcionen. Ejemplos: Windows 10, Windows 11. Sin él, la computadora no puede ejecutar aplicaciones.",
+      "nota": "Término aclarado en nota al pie de la memoria técnica."
+    },
+    {
+      "termino": "Soporte técnico",
+      "definicion": "Servicio de asistencia especializada que atiende las fallas que no pueden resolverse con los procedimientos básicos del manual. En la UEPCDS atiende el personal especializado y los estudiantes de la especialidad de Informática.",
+      "nota": ""
+    }
+  ]
+}

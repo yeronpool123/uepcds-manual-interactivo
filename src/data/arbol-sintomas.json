@@ -1,0 +1,111 @@
+{
+  "nota": "Árbol de decisión del clasificador de fallas por síntomas. Modela el flujo de atención de la Figura 2 de la memoria técnica. Toda rama termina en un resultado válido: una ficha técnica existente o el escalado al soporte técnico.",
+  "preguntaInicial": "inicio",
+  "nodos": {
+    "inicio": {
+      "pregunta": "¿Qué percibes en el equipo?",
+      "ayuda": "Identifica el síntoma principal. Si hay un mensaje de error en pantalla, tenlo a mano: es la evidencia clave del diagnóstico.",
+      "opciones": [
+        { "texto": "Lentitud general del equipo", "siguiente": "lentitud-ambito" },
+        { "texto": "Error al iniciar el equipo o el sistema", "siguiente": "arranque-instalacion" },
+        { "texto": "Aplicación de Office que no responde o no abre", "siguiente": "office-ambito" },
+        { "texto": "Alertas de seguridad o antivirus desactualizado", "siguiente": "seguridad-tipo" },
+        { "texto": "Aplicación incompatible o mal configurada", "siguiente": "incompat-instalacion" }
+      ]
+    },
+    "lentitud-ambito": {
+      "pregunta": "¿El problema ocurre en un solo programa o en todo el equipo?",
+      "opciones": [
+        { "texto": "En todo el equipo", "siguiente": "lentitud-reinicio" },
+        { "texto": "En un solo programa", "siguiente": "lentitud-instalacion" }
+      ]
+    },
+    "lentitud-instalacion": {
+      "pregunta": "¿La lentitud del programa apareció tras instalar un programa o una actualización?",
+      "opciones": [
+        { "texto": "Sí", "siguiente": "resultado-ic01" },
+        { "texto": "No", "siguiente": "resultado-ic02" }
+      ]
+    },
+    "lentitud-reinicio": {
+      "pregunta": "¿Ya reiniciaste el equipo y repetiste el procedimiento?",
+      "opciones": [
+        { "texto": "Sí, y sigue lento", "siguiente": "lentitud-otros" },
+        { "texto": "Todavía no lo he reiniciado", "siguiente": "resultado-reiniciar-so01" }
+      ]
+    },
+    "lentitud-otros": {
+      "pregunta": "¿Otros equipos o usuarios presentan el mismo problema?",
+      "opciones": [
+        { "texto": "Sí, en varios equipos", "siguiente": "resultado-escalar-lentitud" },
+        { "texto": "No, solo en este equipo", "siguiente": "resultado-so01" }
+      ]
+    },
+    "arranque-instalacion": {
+      "pregunta": "¿El error al iniciar apareció tras instalar un programa o una actualización?",
+      "opciones": [
+        { "texto": "Sí", "siguiente": "resultado-so02" },
+        { "texto": "No o no lo sé", "siguiente": "resultado-so02" }
+      ]
+    },
+    "office-ambito": {
+      "pregunta": "¿La falla ocurre en un solo programa (Word, Excel o PowerPoint) o en toda la suite de Office?",
+      "opciones": [
+        { "texto": "En un solo programa", "siguiente": "office-instalacion" },
+        { "texto": "En toda la suite", "siguiente": "resultado-of04" }
+      ]
+    },
+    "office-instalacion": {
+      "pregunta": "¿El problema apareció tras instalar un programa o una actualización?",
+      "opciones": [
+        { "texto": "Sí", "siguiente": "resultado-of02" },
+        { "texto": "No", "siguiente": "office-reinicio" }
+      ]
+    },
+    "office-reinicio": {
+      "pregunta": "¿Ya reiniciaste el equipo y repetiste el procedimiento?",
+      "opciones": [
+        { "texto": "Sí, y el programa sigue fallando", "siguiente": "resultado-of01" },
+        { "texto": "Todavía no", "siguiente": "resultado-reiniciar-of01" }
+      ]
+    },
+    "seguridad-tipo": {
+      "pregunta": "¿Qué observas en la protección del equipo?",
+      "opciones": [
+        { "texto": "La protección en tiempo real está desactivada", "siguiente": "resultado-av01" },
+        { "texto": "Las definiciones o la protección están desactualizadas", "siguiente": "resultado-av02" },
+        { "texto": "Hay alertas de amenazas detectadas", "siguiente": "resultado-av03" }
+      ]
+    },
+    "incompat-instalacion": {
+      "pregunta": "¿El problema apareció tras instalar un programa o una actualización?",
+      "opciones": [
+        { "texto": "Sí, tras instalar algo nuevo", "siguiente": "resultado-ic01" },
+        { "texto": "No, la aplicación nunca funcionó bien", "siguiente": "incompat-otros" }
+      ]
+    },
+    "incompat-otros": {
+      "pregunta": "¿Otros equipos o usuarios presentan el mismo problema con esta aplicación?",
+      "opciones": [
+        { "texto": "Sí, en varios equipos", "siguiente": "resultado-escalar-incompat" },
+        { "texto": "No, solo en este equipo", "siguiente": "resultado-ic02" }
+      ]
+    }
+  },
+  "resultados": {
+    "resultado-so01": { "ficha": "FT-SO-01", "accion": "aplicar", "resumen": "Lentitud general del equipo, ya reiniciado y presente solo en este equipo: aplica el procedimiento de la ficha." },
+    "resultado-reiniciar-so01": { "ficha": "FT-SO-01", "accion": "reiniciar-primero", "resumen": "Aún no se reinició el equipo. Reinicia y repite la tarea; si la lentitud continúa, aplica el procedimiento de la ficha." },
+    "resultado-escalar-lentitud": { "ficha": "FT-SO-01", "accion": "escalar", "resumen": "La lentitud afecta a varios equipos: es un patrón institucional. Registra el caso y escala al soporte técnico especializado, indicando cuántos equipos presentan el problema." },
+    "resultado-so02": { "ficha": "FT-SO-02", "accion": "aplicar", "resumen": "Error al iniciar el sistema: anota el mensaje exacto, respalda la información y aplica el procedimiento de recuperación de la ficha." },
+    "resultado-of01": { "ficha": "FT-OF-01", "accion": "aplicar", "resumen": "Aplicación de Office que no responde ya reiniciado el equipo: aplica el procedimiento de reparación de Office (rápida y en línea)." },
+    "resultado-reiniciar-of01": { "ficha": "FT-OF-01", "accion": "reiniciar-primero", "resumen": "Reinicia el equipo y vuelve a abrir la aplicación; si el problema continúa, aplica el procedimiento de la ficha." },
+    "resultado-of02": { "ficha": "FT-OF-02", "accion": "aplicar", "resumen": "El problema apareció tras una instalación o actualización: revisa complementos y actualizaciones según la ficha." },
+    "resultado-of04": { "ficha": "FT-OF-04", "accion": "aplicar", "resumen": "Toda la suite de Office falla: aplica la reparación en línea del producto y, si persiste, coordina la reinstalación con el soporte técnico." },
+    "resultado-av01": { "ficha": "FT-AV-01", "accion": "aplicar", "resumen": "Protección en tiempo real desactivada: reactívala desde Seguridad de Windows y ejecuta un análisis rápido." },
+    "resultado-av02": { "ficha": "FT-AV-02", "accion": "aplicar", "resumen": "Definiciones desactualizadas: actualiza la protección y verifica Windows Update según la ficha." },
+    "resultado-av03": { "ficha": "FT-AV-03", "accion": "aplicar", "resumen": "Amenazas detectadas: no cierres la alerta, revisa el historial de protección y ejecuta un análisis completo." },
+    "resultado-ic01": { "ficha": "FT-IC-01", "accion": "aplicar", "resumen": "Incompatibilidad relacionada con una instalación reciente: verifica requisitos y prueba el modo compatibilidad." },
+    "resultado-ic02": { "ficha": "FT-IC-02", "accion": "aplicar", "resumen": "Configuración incorrecta del sistema o de la aplicación: revisa configuración regional, asociaciones de archivo y valores predeterminados." },
+    "resultado-escalar-incompat": { "ficha": "FT-IC-01", "accion": "escalar", "resumen": "La incompatibilidad se repite en varios equipos: escala al soporte técnico especializado con el nombre exacto de la aplicación y su versión." }
+  }
+}

@@ -1,0 +1,177 @@
+/* ============================================================
+   base.css — Fundamentos tipográficos y de layout
+   Familias: Plus Jakarta Sans (titulares), Inter (cuerpo),
+   JetBrains Mono (métricas de diagnóstico).
+   ============================================================ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--fuente-cuerpo);
+  color: var(--text-main);
+  background: var(--bg-primary);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+}
+
+/* --- Titulares con firma gradient bold (sección 11.3) --- */
+h1, h2, h3, .titulo-gradient {
+  font-family: var(--fuente-titulos);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--text-main);
+}
+
+h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); }
+h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; }
+h3 { font-size: clamp(1.15rem, 2vw, 1.4rem); font-weight: 800; }
+
+.titulo-gradient {
+  background: var(--gradiente-marca);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.metrica-mono {
+  font-family: var(--fuente-metricas);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* --- Estructura general --- */
+.contenedor {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 var(--esp-4);
+}
+
+main#app { min-height: calc(100vh - 190px); padding-bottom: var(--esp-7); }
+main#app:focus { outline: none; }
+
+.seccion { padding-top: var(--esp-6); }
+
+.cabecera-modulo { margin-bottom: var(--esp-5); }
+.cabecera-modulo .rotulo-seccion {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--fuente-metricas);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-primary);
+  background: var(--brand-tint);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: var(--esp-3);
+}
+.cabecera-modulo .entradilla {
+  color: var(--text-muted);
+  max-width: 68ch;
+  margin-top: var(--esp-2);
+  font-size: 1.02rem;
+}
+
+hr.separador { border: 0; border-top: 1px solid var(--border-fine); margin: var(--esp-5) 0; }
+
+/* Tamaño base global de la iconografía Lucide (evita el viewport
+   por defecto del SVG cuando no está acotado por su contenedor) */
+.icono-lucide { width: 1.1em; height: 1.1em; flex: none; vertical-align: -0.18em; }
+
+/* --- Encabezado y pie institucionales --- */
+header#cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-fine);
+}
+.navegacion {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--esp-2) var(--esp-4);
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  flex-wrap: wrap;
+}
+.marca-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+.marca-nav img { width: 42px; height: 42px; border-radius: 50%; }
+.marca-nav .nombre {
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+.marca-nav .nombre small {
+  display: block;
+  font-family: var(--fuente-cuerpo);
+  font-weight: 600;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+.enlaces-nav { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; }
+.enlaces-nav a {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: var(--radio-1);
+  transition: color 0.15s, background 0.15s;
+}
+.enlaces-nav a:hover { color: var(--brand-dark); background: var(--brand-tint); }
+.enlaces-nav a.activo { color: var(--brand-dark); background: var(--brand-tint); }
+.enlaces-nav a:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 2px; }
+
+footer#pie {
+  border-top: 1px solid var(--border-fine);
+  background: var(--bg-surface-alt);
+  padding: var(--esp-4) 0;
+}
+.pie-contenido {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 var(--esp-4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+}
+.pie-contenido strong { color: var(--text-main); }
+
+/* --- Accesibilidad --- */
+:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
+
+/* --- Responsive base --- */
+@media (max-width: 640px) {
+  .navegacion { padding: var(--esp-2); }
+  .marca-nav .nombre { font-size: 0.85rem; }
+  .enlaces-nav { margin-left: 0; width: 100%; }
+  .contenedor { padding: 0 var(--esp-3); }
+}

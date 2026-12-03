@@ -1,0 +1,60 @@
+/* ============================================================
+   tokens.css — Sistema de diseño por tokens (sección 11.2)
+   Paleta cerrada: cobre/terracota institucional sobre blanco puro.
+   Prohibido usar valores crudos fuera de este archivo.
+   ============================================================ */
+:root {
+  /* Fondos */
+  --bg-primary: #FFFFFF;
+  --bg-surface: #FAFAFA;
+  --bg-surface-alt: #F8F5F2;
+
+  /* Marca institucional */
+  --brand-primary: #B45A1A;
+  --brand-dark: #7C3A0B;
+  --brand-light: #D97724;
+  --brand-tint: rgba(180, 90, 26, 0.08);
+
+  /* Texto */
+  --text-main: #1E1B18;
+  --text-muted: #5C534B;
+
+  /* Bordes y sombras */
+  --border-fine: #E8DDD5;
+  --sombra-suave: 0 10px 30px -10px rgba(180, 90, 26, 0.08);
+  --sombra-hover: 0 14px 34px -10px rgba(180, 90, 26, 0.16);
+
+  /* Tipografía */
+  --fuente-titulos: 'Plus Jakarta Sans', 'Montserrat', sans-serif;
+  --fuente-cuerpo: 'Inter', sans-serif;
+  --fuente-metricas: 'JetBrains Mono', monospace;
+
+  /* Escala de espaciado */
+  --esp-1: 8px;
+  --esp-2: 12px;
+  --esp-3: 16px;
+  --esp-4: 24px;
+  --esp-5: 32px;
+  --esp-6: 48px;
+  --esp-7: 64px;
+
+  /* Radios (máximo 20px) */
+  --radio-1: 8px;
+  --radio-2: 12px;
+  --radio-3: 16px;
+  --radio-max: 20px;
+
+  /* Estados */
+  --estado-optimo: #2E7D32;
+  --estado-optimo-fondo: rgba(46, 125, 50, 0.09);
+  --estado-atencion: #B4861A;
+  --estado-atencion-fondo: rgba(180, 134, 26, 0.10);
+  --estado-critico: #B3261E;
+  --estado-critico-fondo: rgba(179, 38, 30, 0.09);
+  --estado-na: #5C534B;
+  --estado-na-fondo: rgba(92, 83, 75, 0.08);
+
+  /* Gradiente tipográfico institucional */
+  --gradiente-marca: linear-gradient(135deg, #7C3A0B 0%, #B45A1A 50%, #D97724 100%);
+  --gradiente-barra: linear-gradient(90deg, #7C3A0B 0%, #B45A1A 55%, #D97724 100%);
+}

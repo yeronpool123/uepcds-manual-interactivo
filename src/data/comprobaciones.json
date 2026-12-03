@@ -1,0 +1,44 @@
+{
+  "nota": "Catálogo de comprobaciones reales del motor de diagnóstico. Cada comprobación es una unidad de medición ejecutada en el navegador del usuario. Los umbrales de evaluación están declarados aquí para ser auditables.",
+  "ponderacion": {
+    "hardware": 0.30,
+    "software": 0.35,
+    "seguridad": 0.20,
+    "compatibilidad": 0.15
+  },
+  "estados": {
+    "optimo": { "etiqueta": "Óptimo", "puntaje": 100 },
+    "atencion": { "etiqueta": "Atención", "puntaje": 50 },
+    "critico": { "etiqueta": "Crítico", "puntaje": 0 },
+    "nodisponible": { "etiqueta": "No disponible", "puntaje": null }
+  },
+  "profundidades": {
+    "rapido": { "nombre": "Rápido", "grupos": ["base"], "duracion": "Menos de 15 segundos", "descripcion": "Comprobaciones esenciales instantáneas: hardware visible, entorno, navegador y almacenamiento." },
+    "medio": { "nombre": "Medio", "grupos": ["base", "compat", "seguridad"], "duracion": "30 a 60 segundos", "descripcion": "Añade la capa de compatibilidad, seguridad y red, con evaluación por umbrales." },
+    "profundo": { "nombre": "Profundo", "grupos": ["base", "compat", "seguridad", "rendimiento"], "duracion": "2 a 4 minutos", "descripcion": "Suite completa: añade pruebas de rendimiento reales (JavaScript, render, almacenamiento) y el cuestionario guiado de síntomas conectado con las fichas técnicas." }
+  },
+  "comprobaciones": [
+    { "id": "HW-01", "grupo": "base", "categoria": "hardware", "nombre": "Núcleos lógicos de CPU", "api": "navigator.hardwareConcurrency", "umbrales": { "optimo": ">= 4", "atencion": "2 a 3", "critico": "< 2" }, "nota": "Evalúa la capacidad para multitarea de oficina." },
+    { "id": "HW-02", "grupo": "base", "categoria": "hardware", "nombre": "Memoria del dispositivo (aproximada)", "api": "navigator.deviceMemory", "umbrales": { "optimo": ">= 8 GB", "atencion": "4 a 7 GB", "critico": "< 4 GB" }, "nota": "Solo Chrome/Edge; en otros navegadores queda 'No disponible' con el motivo técnico." },
+    { "id": "HW-03", "grupo": "base", "categoria": "hardware", "nombre": "GPU y renderizador gráfico", "api": "WebGL WEBGL_debug_renderer_info", "umbrales": { "optimo": "Renderizador acelerado por hardware", "atencion": "Renderizador por software (SwiftShader/llvmpipe)", "critico": "Sin WebGL" }, "nota": "Detecta render por software, causa frecuente de lentitud gráfica." },
+    { "id": "HW-04", "grupo": "base", "categoria": "hardware", "nombre": "Resolución y densidad de pantalla", "api": "screen + devicePixelRatio", "umbrales": { "optimo": ">= 1366 px de ancho", "atencion": "1024 a 1365 px", "critico": "< 1024 px" }, "nota": "Incluye profundidad de color." },
+    { "id": "SW-01", "grupo": "base", "categoria": "software", "nombre": "Almacenamiento disponible vs cuota", "api": "navigator.storage.estimate()", "umbrales": { "optimo": "Uso < 70 % de la cuota", "atencion": "70 a 90 %", "critico": "> 90 % de la cuota" }, "nota": "Uso alto de cuota se relaciona directamente con lentitud del equipo." },
+    { "id": "SW-02", "grupo": "base", "categoria": "software", "nombre": "Persistencia del almacenamiento", "api": "navigator.storage.persisted()", "umbrales": { "optimo": "Almacenamiento persistente concedido", "atencion": "No concedido pero solicitable", "critico": "API ausente" }, "nota": "Estado real del almacenamiento persistente del navegador." },
+    { "id": "SW-03", "grupo": "base", "categoria": "software", "nombre": "Navegador y versión", "api": "navigator.userAgentData.getHighEntropyValues() / navigator.userAgent", "umbrales": { "optimo": "Motor de navegador con soporte vigente", "atencion": "Motor con soporte en cierre", "critico": "Motor obsoleto o no identificado" }, "nota": "Compara el motor del navegador contra versiones actuales y avisa si es antiguo." },
+    { "id": "SW-04", "grupo": "base", "categoria": "software", "nombre": "Sistema operativo detectado", "api": "UA-CH / navigator.userAgent", "umbrales": { "optimo": "SO con soporte vigente", "atencion": "SO con soporte parcial o no identificable", "critico": "SO fuera de soporte (ej. Windows 10 desde 14/10/2025)" }, "nota": "Advierte el estado de soporte del sistema detectado." },
+    { "id": "SW-05", "grupo": "base", "categoria": "software", "nombre": "Cookies habilitadas", "api": "navigator.cookieEnabled", "umbrales": { "optimo": "Habilitadas", "atencion": "-", "critico": "Deshabilitadas" }, "nota": "Estado real; sin cookies el sistema no puede guardar preferencias." },
+    { "id": "SW-06", "grupo": "base", "categoria": "software", "nombre": "Idioma y zona horaria", "api": "navigator.language + Intl.DateTimeFormat", "umbrales": { "optimo": "Configuración regional coherente", "atencion": "Región sin identificador de zona", "critico": "-" }, "nota": "Coherencia de la configuración regional del equipo." },
+    { "id": "SEG-01", "grupo": "seguridad", "categoria": "seguridad", "nombre": "Conexión cifrada", "api": "location.protocol === 'https:'", "umbrales": { "optimo": "HTTPS activo", "atencion": "-", "critico": "HTTP sin cifrar" }, "nota": "Estado real del protocolo con el que se abrió el sistema." },
+    { "id": "SEG-02", "grupo": "seguridad", "categoria": "seguridad", "nombre": "Tipo y velocidad de red", "api": "navigator.connection", "umbrales": { "optimo": "4g o mejor / >= 10 Mbps", "atencion": "3g o 2 a 10 Mbps", "critico": "2g o < 2 Mbps" }, "nota": "Chrome/Edge; fallback honesto 'No disponible'." },
+    { "id": "SEG-03", "grupo": "seguridad", "categoria": "seguridad", "nombre": "Estado de la batería", "api": "navigator.getBattery()", "umbrales": { "optimo": "Cargando o nivel >= 30 %", "atencion": "Nivel < 30 % sin cargador", "critico": "-" }, "nota": "Relevante en portátiles; en navegadores sin la API queda 'No disponible'." },
+    { "id": "SEG-04", "grupo": "seguridad", "categoria": "seguridad", "nombre": "Dispositivos multimedia detectados", "api": "navigator.mediaDevices.enumerateDevices()", "umbrales": { "optimo": "Informativo", "atencion": "-", "critico": "-" }, "nota": "Conteo real sin permisos: no invade la privacidad del usuario." },
+    { "id": "COMP-01", "grupo": "compat", "categoria": "compatibilidad", "nombre": "Soporte WebAssembly", "api": "'WebAssembly' in window", "umbrales": { "optimo": "Soportado", "atencion": "-", "critico": "No soportado" }, "nota": "Detección de características modernas." },
+    { "id": "COMP-02", "grupo": "compat", "categoria": "compatibilidad", "nombre": "Soporte WebGL2", "api": "getContext('webgl2')", "umbrales": { "optimo": "Soportado", "atencion": "-", "critico": "No soportado" }, "nota": "Creación real de contexto WebGL2." },
+    { "id": "COMP-03", "grupo": "compat", "categoria": "compatibilidad", "nombre": "WebGPU / WebCodecs / Service Worker", "api": "Detección de características", "umbrales": { "optimo": ">= 2 de 3 soportadas", "atencion": "1 de 3", "critico": "Ninguna soportada" }, "nota": "Compatibilidad con estándares web modernos." },
+    { "id": "COMP-04", "grupo": "compat", "categoria": "compatibilidad", "nombre": "Bloqueador de contenido", "api": "Sonda de recurso estándar", "umbrales": { "optimo": "Informativo: sin bloqueo detectado", "atencion": "Posible bloqueador activo", "critico": "-" }, "nota": "Detección real mediante sonda; resultado informativo, no una falla." },
+    { "id": "COMP-05", "grupo": "compat", "categoria": "compatibilidad", "nombre": "Privacidad y configuración del navegador", "api": "navigator.doNotTrack + ventana emergente", "umbrales": { "optimo": "Informativo", "atencion": "-", "critico": "-" }, "nota": "Informativo: señal de no rastreo y estado de ventanas emergentes." },
+    { "id": "HW-05", "grupo": "rendimiento", "categoria": "hardware", "nombre": "Prueba de rendimiento JavaScript", "api": "bucle cronometrado con performance.now()", "umbrales": { "optimo": "< 150 ms por 10 millones de iteraciones", "atencion": "150 a 400 ms", "critico": "> 400 ms" }, "nota": "Medición real cronometrada; se promedian 3 pasadas." },
+    { "id": "HW-06", "grupo": "rendimiento", "categoria": "hardware", "nombre": "Prueba de rendimiento de render", "api": "ciclo de frames con requestAnimationFrame", "umbrales": { "optimo": ">= 50 FPS", "atencion": "30 a 49 FPS", "critico": "< 30 FPS" }, "nota": "FPS medidos reales en un ciclo de animación de 2 segundos." },
+    { "id": "SW-R1", "grupo": "rendimiento", "categoria": "software", "nombre": "Prueba de escritura de almacenamiento", "api": "Blob + performance.now()", "umbrales": { "optimo": "< 200 ms", "atencion": "200 a 600 ms", "critico": "> 600 ms" }, "nota": "Latencia real de escritura de datos en el almacenamiento del navegador." }
+  ]
+}

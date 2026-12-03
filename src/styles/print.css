@@ -1,0 +1,59 @@
+/* ============================================================
+   print.css — Hoja de estilos de impresión (ruta PDF, sección 12.1)
+   Compone el manual completo y los informes como documento PDF
+   vía el diálogo de impresión del navegador.
+   ============================================================ */
+@media print {
+  /* Solo se imprime el área de contenido */
+  header#cabecera, footer#pie, #splash, .no-print { display: none !important; }
+  main#app { padding: 0; min-height: auto; }
+  body { background: #FFFFFF; font-size: 11pt; color: #1E1B18; }
+  .contenedor { max-width: 100%; padding: 0; }
+
+  /* Cada ficha inicia en página nueva, sin contenido cortado */
+  .ficha-detalle, .seccion-manual-imprimible { page-break-before: always; page-break-inside: avoid; }
+  .tarjeta, .contenedor-captura, .lista-pasos > li, .tabla-comprobaciones, .tabla-registro { page-break-inside: avoid; }
+
+  /* Portada del manual impreso */
+  .portada-impresa {
+    page-break-after: always;
+    text-align: center;
+    padding-top: 18%;
+  }
+  .portada-impresa h1 {
+    font-family: var(--fuente-titulos);
+    font-weight: 900;
+    font-size: 22pt;
+    background: var(--gradiente-marca) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    max-width: 26ch;
+    margin: 24px auto;
+  }
+  .portada-impresa img { width: 110px; }
+  .portada-impresa .institucion { letter-spacing: 0.2em; font-weight: 700; text-transform: uppercase; font-size: 10pt; }
+  .portada-impresa .creditos { margin-top: 40px; font-size: 10.5pt; color: #5C534B; line-height: 1.7; }
+
+  /* Conservar la paleta institucional */
+  .titulo-gradient, h2, h3 {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  h2 { color: #B45A1A !important; }
+  .badge, .estado, .aviso-respaldo, .transparencia, .nodo-flujo {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Tablas legibles */
+  .tabla-comprobaciones th, .tabla-registro th { background: #F8F5F2 !important; -webkit-print-color-adjust: exact; }
+  .tabla-comprobaciones td, .tabla-registro td { font-size: 9.5pt; }
+  a.fuente-ficha { color: #7C3A0B; }
+
+  /* Evitar URLs rotas y enlaces decorativos */
+  a { text-decoration: none; color: inherit; }
+  .boton { display: none !important; }
+}

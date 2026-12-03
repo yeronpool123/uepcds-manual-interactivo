@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual Técnico Interactivo para Detección y Corrección de Fallas en Software — UEPCDS</title>
+  <meta name="description" content="Sistema web del proyecto de grado de Angelyn Lizbeth Lemos Rodríguez: manual técnico interactivo para la detección y corrección de fallas de software en los equipos informáticos de la Unidad Educativa Particular Cristiana Del Salvador, Esmeraldas — Ecuador." />
+  <link rel="icon" type="image/png" href="/assets/img/logo.png" />
+  <!-- Tipografías institucionales con carga asíncrona: nunca bloquean la
+       ejecución de la aplicación (el laboratorio puede estar sin Internet;
+       el sistema funciona igualmente con las fuentes de respaldo). -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800;900&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800;900&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800;900&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" /></noscript>
+  <link rel="stylesheet" href="/src/styles/tokens.css" />
+  <link rel="stylesheet" href="/src/styles/base.css" />
+  <link rel="stylesheet" href="/src/styles/componentes.css" />
+  <link rel="stylesheet" href="/src/styles/print.css" media="print" />
+</head>
+<body>
+  <!-- Splash de identidad (M0): se muestra en cada carga y recarga -->
+  <div id="splash" aria-label="Pantalla de bienvenida"></div>
+
+  <!-- Aplicación principal -->
+  <header id="cabecera" class="no-print"></header>
+  <main id="app" tabindex="-1"></main>
+  <footer id="pie" class="no-print"></footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

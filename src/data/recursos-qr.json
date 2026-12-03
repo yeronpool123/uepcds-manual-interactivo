@@ -1,0 +1,45 @@
+{
+  "nota": "Recursos de apoyo oficiales citados en la bibliografía de la memoria técnica. Las URLs se usan tal cual para la generación de códigos QR.",
+  "recursos": [
+    {
+      "id": "R1",
+      "titulo": "Reparar una aplicación de Office",
+      "organizacion": "Microsoft Soporte",
+      "url": "https://support.microsoft.com/topic/7821d4b6-7c1d-4205-aa0e-a6b40c5bb88b",
+      "fichas": ["FT-OF-01", "FT-OF-02", "FT-OF-03", "FT-OF-04"],
+      "descripcion": "Guía oficial paso a paso para ejecutar la Reparación rápida y la Reparación en línea de los productos de Microsoft Office."
+    },
+    {
+      "id": "R2",
+      "titulo": "Solucionador de problemas de Windows Update",
+      "organizacion": "Microsoft Soporte",
+      "url": "https://support.microsoft.com/es-ve/help/4027322/windows-update-troubleshooter",
+      "fichas": ["FT-SO-01", "FT-SO-02", "FT-SO-03"],
+      "descripcion": "Asistente oficial de Microsoft para corregir los errores más comunes de Windows Update."
+    },
+    {
+      "id": "R3",
+      "titulo": "Microsoft Defender, el antivirus de Windows: tu servicio",
+      "organizacion": "INCIBE — Instituto Nacional de Ciberseguridad de España",
+      "url": "https://www.incibe.es/ciudadania/blog/microsoft-defender-el-antivirus-de-windows-tu-servicio",
+      "fichas": ["FT-AV-01", "FT-AV-02", "FT-AV-03"],
+      "descripcion": "Artículo oficial del INCIBE sobre el funcionamiento y la administración de Microsoft Defender."
+    },
+    {
+      "id": "R4",
+      "titulo": "Crear un código QR",
+      "organizacion": "Centro de ayuda de Canva",
+      "url": "https://www.canva.com/es_co/help/create-qr-code/",
+      "fichas": ["FT-IC-02"],
+      "descripcion": "Guía oficial del Centro de ayuda de Canva para la creación de códigos QR, recurso usado en el diseño del manual."
+    },
+    {
+      "id": "R5",
+      "titulo": "Estándares de aprendizaje de Bachillerato Técnico",
+      "organizacion": "MINEDUC — Ministerio de Educación del Ecuador",
+      "url": "https://educacion.gob.ec/wp-content/plugins/download-monitor/download.php?id=14467",
+      "fichas": ["FT-IC-01"],
+      "descripcion": "Documento oficial de estándares de aprendizaje de la especialidad de Bachillerato Técnico en Informática."
+    }
+  ]
+}

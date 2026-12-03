@@ -1,0 +1,16 @@
+{
+  "titulo": "Lista de verificación de diagnóstico",
+  "origen": "Anexo B de la memoria técnica (Tabla A2)",
+  "items": [
+    "¿Se anotó el mensaje de error o el síntoma exacto?",
+    "¿Se reinició el equipo y se repitió el procedimiento?",
+    "¿El problema ocurre en un solo programa o en todo el equipo?",
+    "¿Otros equipos o usuarios presentan el mismo problema?",
+    "¿Windows y las aplicaciones están actualizados?",
+    "¿El antivirus está activo y con la protección actualizada?",
+    "¿Hay espacio suficiente en el disco del equipo?",
+    "¿El problema apareció después de instalar un programa o una actualización?",
+    "¿Se respaldó la información importante antes de aplicar cambios?",
+    "¿Se consultó la ficha técnica correspondiente del manual?"
+  ]
+}
