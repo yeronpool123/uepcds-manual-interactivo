@@ -21,13 +21,13 @@ function enlaceSeguro(url, texto) {
 export async function render(app) {
   const { categorias, objetivoGeneral, flujoAtencion, referenciasAcademicas, tipoTrabajo, lineaInvestigacion, campoAccion } = await datos('meta.json');
 
-  // Mapeo de destino por paso del flujo (interactivo)
+  // Mapeo de destino por paso del flujo (interactivo) — cada paso tiene destino único
   const destinos = {
-    0: { href: '#/sintomas', etiqueta: 'Ir a Síntomas', icono: 'search' },
-    1: { href: '#/sintomas', etiqueta: 'Ir a Síntomas', icono: 'life-buoy' },
-    2: { href: '#/sintomas', etiqueta: 'Clasificar en Síntomas', icono: 'filter' },
-    3: { href: '#/fichas', etiqueta: 'Ver fichas técnicas', icono: 'file-text' },
-    4: { href: '#/fichas', etiqueta: 'Aplicar procedimiento', icono: 'check-circle' },
+    0: { href: '#/', etiqueta: 'Ir al inicio', icono: 'home', irInicio: true },
+    1: { href: '#/sintomas', etiqueta: 'Identificar síntoma', icono: 'life-buoy' },
+    2: { href: '#/fichas?vista=categorias', etiqueta: 'Clasificar la falla', icono: 'layout-grid' },
+    3: { href: '#/fichas?vista=seleccionar', etiqueta: 'Consultar ficha y QR', icono: 'qr-code' },
+    4: { href: '#/fichas?vista=procedimientos', etiqueta: 'Ver procedimientos', icono: 'list-checks' },
     5: { href: '#flujo-verificacion', etiqueta: 'Ir a la verificación', icono: 'message-circle', ancla: true }
   };
 
@@ -68,12 +68,12 @@ export async function render(app) {
             <span class="guia-texto"><strong>1. Identifica</strong><small>Ve a Síntomas</small></span>
           </a>
           <span class="guia-flecha" aria-hidden="true">${icono('arrow-right')}</span>
-          <a class="guia-paso" href="#/fichas">
+          <a class="guia-paso" href="#/fichas?vista=seleccionar">
             <span class="guia-icono">${icono('file-text')}</span>
             <span class="guia-texto"><strong>2. Consulta</strong><small>Abre una ficha</small></span>
           </a>
           <span class="guia-flecha" aria-hidden="true">${icono('arrow-right')}</span>
-          <a class="guia-paso" href="#/fichas">
+          <a class="guia-paso" href="#/fichas?vista=procedimientos">
             <span class="guia-icono">${icono('check-circle')}</span>
             <span class="guia-texto"><strong>3. Aplica</strong><small>Sigue el procedimiento</small></span>
           </a>
@@ -87,26 +87,35 @@ export async function render(app) {
         <div class="diagrama-flujo diagrama-flujo-interactivo" style="margin-top:18px;max-width:760px">
           ${flujoAtencion.map((nodo, i) => {
             const d = destinos[nodo.paso] || { href: '#/', etiqueta: 'Ir', icono: 'arrow-right' };
-            const tag = d.ancla ? 'a' : 'a';
-            const href = d.ancla ? d.href : d.href;
+            const detalles = {
+              0: 'Ir al inicio de la página principal para comenzar.',
+              1: 'Anotar el mensaje de error y describir el síntoma.',
+              2: 'Clasificar la falla: sistema operativo, programas de oficina, antivirus y seguridad o incompatibilidad.',
+              3: 'Seleccionar la falla observada y consultar su ficha técnica / código QR de apoyo.',
+              4: 'Seguir los procedimientos paso a paso para corregir las fallas observadas.',
+              5: 'SÍ: registrar el caso y aplicar prevención · NO: escalar al soporte técnico especializado.'
+            };
+            const detalle = detalles[nodo.paso] ?? nodo.detalle;
+            const etiquetaIr = d.etiqueta || 'Abrir';
             return `
             ${i > 0 ? '<div class="conector-flujo" aria-hidden="true"></div>' : ''}
-            <${tag} class="nodo-flujo nodo-flujo-enlace ${nodo.paso === 5 ? 'decision-flujo' : ''}" href="${href}" ${d.ancla ? 'data-ancla="flujo-verificacion"' : ''}>
-              <span class="numero">${nodo.paso === 0 ? icono('search') : nodo.paso}</span>
+            <a class="nodo-flujo nodo-flujo-enlace ${nodo.paso === 5 ? 'decision-flujo' : ''}" href="${d.href}" ${d.ancla ? 'data-ancla="flujo-verificacion"' : ''} ${d.irInicio ? 'data-ir-inicio="1"' : ''} aria-label="${escapar(nodo.titulo)}. ${escapar(etiquetaIr)}">
+              <span class="numero">${nodo.paso === 0 ? icono('home') : nodo.paso}</span>
               <div class="nodo-contenido">
                 <strong>${escapar(nodo.titulo)}</strong>
-                <span>${escapar(nodo.detalle)}</span>
+                <span>${escapar(detalle)}</span>
+                <small class="nodo-cta">${icono(d.icono || 'arrow-right')} ${escapar(etiquetaIr)}</small>
               </div>
               <span class="nodo-ir" aria-hidden="true">${icono('arrow-right')}</span>
-            </${tag}>`;
+            </a>`;
           }).join('')}
 
           <div class="ramas-flujo">
-            <a class="rama-flujo rama-si rama-flujo-enlace" href="#/registro">
+            <a class="rama-flujo rama-si rama-flujo-enlace" href="#/registro?estado=resuelto">
               <strong>SÍ — SE RESOLVIÓ ${icono('arrow-right')}</strong>
               <span>Registrar el caso en el Registro de Fallas y aplicar las medidas de prevención de la ficha.</span>
             </a>
-            <a class="rama-flujo rama-no rama-flujo-enlace" href="#/registro">
+            <a class="rama-flujo rama-no rama-flujo-enlace" href="#/registro?estado=pendiente">
               <strong>NO — PERSISTE ${icono('arrow-right')}</strong>
               <span>Escalar al personal de soporte técnico especializado con toda la información recopilada.</span>
             </a>
@@ -199,6 +208,15 @@ export async function render(app) {
       e.preventDefault();
       const destino = app.querySelector('#' + a.dataset.ancla);
       if (destino) destino.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // INICIO: llevar a la portada principal (arriba)
+  app.querySelectorAll('[data-ir-inicio]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.location.hash = '#/';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   });
 

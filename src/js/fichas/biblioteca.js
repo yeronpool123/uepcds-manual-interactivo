@@ -12,10 +12,45 @@ import { VIDEO_GUIDES, videoPorCategoria } from '../core/video-guides.js';
 
 const ICONOS_CATEGORIA = { so: 'cpu', of: 'table', av: 'shield-check', ic: 'info' };
 
+const CAPTURAS_DISPONIBLES = new Set([
+  'captura-of02-recuperacion-documentos.png'
+]);
+
+function seccionProcedimientosId(ficha) {
+  return `procedimientos-${ficha.codigo.toLowerCase()}`;
+}
+
+function bloqueCaptura(ficha) {
+  const ruta = `${import.meta.env.BASE_URL}assets/capturas/${ficha.captura}`;
+  const altPorCodigo = {
+    'FT-OF-02': 'Opciones de Word/Office: Administrar documento y Recuperar documentos sin guardar'
+  };
+  const alt = altPorCodigo[ficha.codigo] || `Captura del procedimiento: ${ficha.falla}`;
+  const disponible = CAPTURAS_DISPONIBLES.has(ficha.captura);
+
+  if (!disponible) {
+    return `
+      <div class="contenedor-captura">
+        <div>
+          ${icono('camera')}
+          <p><strong>Espacio reservado para la captura real.</strong><br>Archivo esperado: <span class="metrica-mono">${escapar(ficha.captura)}</span><br>Este contenedor se completará con la captura auténtica del procedimiento.</p>
+        </div>
+      </div>`;
+  }
+
+  return `
+    <figure class="captura-procedimiento">
+      <img class="captura-procedimiento-img" src="${ruta}" alt="${escapar(alt)}" loading="lazy" />
+      <figcaption class="captura-pie">Referencia visual del procedimiento. ${escapar(alt)}.</figcaption>
+    </figure>`;
+}
+
+
 /** Vista principal: biblioteca con navegación por categorías. */
 export async function render(app) {
   const { fichas } = await datos('fichas.json');
   const { categorias } = await datos('meta.json');
+  const vista = (window.__consultaRuta && window.__consultaRuta.get('vista')) || '';
 
   app.innerHTML = `
     <section class="contenedor seccion">
@@ -24,12 +59,28 @@ export async function render(app) {
         <h2 class="titulo-gradient">Fichas técnicas del manual</h2>
         <p class="entradilla">
           Las fallas de software más frecuentes en los equipos de la institución, organizadas por las 4 categorías
-          de la memoria técnica. Cada ficha sigue la estructura del Anexo A: falla, causas, procedimiento de
-          atención paso a paso, recurso de apoyo con QR, momento de escalar y prevención.
+          de la memoria técnica. Cada ficha sigue la estructura del Anexo A: falla, causas, Procedimiento de atención
+          básica, recurso de apoyo con QR, momento de escalar y prevención.
         </p>
       </div>
 
-      <div class="filtros-registro" role="tablist" aria-label="Filtrar por categoría">
+      ${vista === 'categorias' ? `
+        <div class="aviso-respaldo resaltado-flujo" id="zona-categorias" style="background:var(--brand-tint);border-color:rgba(180,90,26,.35);max-width:760px">
+          ${icono('layout-grid')}
+          <div><strong>Clasificación de la falla (Paso 2).</strong> Elige una categoría para filtrar las fichas: sistema operativo, programas de oficina, antivirus y seguridad o incompatibilidad.</div>
+        </div>` : ''}
+      ${vista === 'seleccionar' ? `
+        <div class="aviso-respaldo resaltado-flujo" id="zona-seleccionar" style="background:var(--brand-tint);border-color:rgba(180,90,26,.35);max-width:760px">
+          ${icono('qr-code')}
+          <div><strong>Consultar la ficha técnica (Paso 3).</strong> Selecciona la falla observada para abrir su ficha y escanear el código QR del recurso de apoyo.</div>
+        </div>` : ''}
+      ${vista === 'procedimientos' ? `
+        <div class="aviso-respaldo resaltado-flujo" id="zona-procedimientos" style="background:var(--brand-tint);border-color:rgba(180,90,26,.35);max-width:760px">
+          ${icono('list-checks')}
+          <div><strong>Aplicar el procedimiento (Paso 4).</strong> Abre la ficha de la falla y sigue la sección «Procedimiento de atención básica» paso a paso.</div>
+        </div>` : ''}
+
+      <div class="filtros-registro" id="panel-categorias" role="tablist" aria-label="Filtrar por categoría">
         <button type="button" class="boton boton-pequeno boton-primario" data-categoria="todas">Todas (${fichas.length})</button>
         ${categorias.map((c) => {
           const n = fichas.filter((f) => f.categoria === c.id).length;
@@ -44,10 +95,11 @@ export async function render(app) {
 
   function pintar(categoria) {
     const lista = categoria === 'todas' ? fichas : fichas.filter((f) => f.categoria === categoria);
+    const sufijo = vista === 'procedimientos' ? '?vista=procedimientos' : '';
     rejilla.innerHTML = lista.map((f) => {
       const cat = categorias.find((c) => c.id === f.categoria);
       return `
-        <a class="tarjeta tarjeta-ficha enlace-tarjeta" href="#/ficha/${f.codigo}">
+        <a class="tarjeta tarjeta-ficha enlace-tarjeta" href="#/ficha/${f.codigo}${sufijo}">
           <span class="codigo">${f.codigo}</span>
           <span class="badge">${icono(ICONOS_CATEGORIA[f.categoria], 'icono-badge')} ${escapar(cat.nombre)}</span>
           <h3>${escapar(f.falla)}</h3>
@@ -59,6 +111,10 @@ export async function render(app) {
   }
 
   pintar('todas');
+
+  const zonaResaltada = app.querySelector('.resaltado-flujo');
+  if (zonaResaltada) setTimeout(() => zonaResaltada.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+
   app.querySelectorAll('[data-categoria]').forEach((boton) => {
     boton.addEventListener('click', () => {
       app.querySelectorAll('[data-categoria]').forEach((b) => {
@@ -116,7 +172,7 @@ export async function renderFicha(app, codigo) {
           </ul>
         </div>
 
-        <div class="ficha-seccion">
+        <div class="ficha-seccion" id="${seccionProcedimientosId(ficha)}">
           <h3>${icono('activity')} Procedimiento de atención básica</h3>
           <div class="aviso-respaldo">
             ${icono('alert-triangle')}
@@ -128,13 +184,8 @@ export async function renderFicha(app, codigo) {
         </div>
 
         <div class="ficha-seccion">
-          <h3>${icono('camera')} Capturas del procedimiento</h3>
-          <div class="contenedor-captura">
-            <div>
-              ${icono('camera')}
-              <p><strong>Espacio reservado para la captura real.</strong><br>Archivo esperado: <span class="metrica-mono">${escapar(ficha.captura)}</span><br>Este contenedor se completará con la captura auténtica del procedimiento; no se muestra ninguna imagen sustituta.</p>
-            </div>
-          </div>
+          <h3>${icono('camera')} Captura del procedimiento</h3>
+          ${bloqueCaptura(ficha)}
         </div>
 
         <div class="ficha-seccion">
@@ -175,6 +226,12 @@ export async function renderFicha(app, codigo) {
   app.querySelector('#btn-pdf').addEventListener('click', () => window.print());
 
   // QR en cliente para el recurso de apoyo y el video guía
+  const vistaParam = (window.__consultaRuta && window.__consultaRuta.get('vista')) || '';
+  if (vistaParam === 'procedimientos') {
+    const proc = app.querySelector('#' + seccionProcedimientosId(ficha));
+    if (proc) setTimeout(() => proc.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  }
+
   const contenedorQR = app.querySelector('#qr-ficha');
   const contenedorQRVideo = app.querySelector('#qr-video-ficha');
   const urlVideo = videoPorCategoria(ficha.categoria);

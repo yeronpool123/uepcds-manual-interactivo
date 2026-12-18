@@ -13,6 +13,7 @@ const COLECCION = 'registro-fallas';
 
 export async function render(app) {
   const { categorias } = await datos('meta.json');
+  const estadoSugerido = (window.__consultaRuta && window.__consultaRuta.get('estado')) || '';
   const nombreCategoria = (id) => categorias.find((c) => c.id === id)?.nombre || id;
 
   app.innerHTML = `
@@ -28,6 +29,7 @@ export async function render(app) {
 
       <div class="tarjeta" style="margin-bottom:32px">
         <h3>${icono('plus')} Registrar un caso</h3>
+        ${estadoSugerido ? `<p style="color:var(--text-muted);font-size:.88rem;margin-top:6px">Estado sugerido desde el flujo: <strong>${estadoSugerido === 'resuelto' ? 'resuelto' : 'pendiente / escalado'}</strong>. La tabla refleja el caso que registres.</p>` : ''}
         <form id="form-registro" class="formulario-rejilla" style="margin-top:16px">
           <div class="campo">
             <label for="reg-fecha">Fecha</label>

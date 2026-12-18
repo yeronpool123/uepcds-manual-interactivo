@@ -769,3 +769,49 @@
   .tarjeta-video-flujo { flex-direction: column; align-items: flex-start; }
   .video-flujo-qr { align-self: center; }
 }
+
+
+/* ---------- Capturas reales de procedimiento ---------- */
+.captura-procedimiento { margin: 0; }
+.captura-procedimiento-img {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  border-radius: var(--radio-2);
+  border: 1px solid var(--border-fine);
+  box-shadow: var(--sombra-suave);
+  background: #fff;
+}
+.captura-pie {
+  margin-top: 10px;
+  font-size: .82rem;
+  color: var(--text-muted);
+  max-width: 760px;
+}
+
+
+.resaltado-flujo {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+  animation: resaltarFlujo 1.1s ease 2;
+}
+@keyframes resaltarFlujo {
+  0%, 100% { box-shadow: var(--sombra-suave); }
+  50% { box-shadow: 0 0 0 5px rgba(180, 90, 26, 0.14); }
+}
+
+.nodo-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: .74rem;
+  font-weight: 700;
+  color: var(--brand-primary);
+}
+.nodo-cta .icono-lucide { width: 14px; height: 14px; }
+
+
+#flujo-verificacion,
+[id^="procedimientos-"] { scroll-margin-top: 104px; }

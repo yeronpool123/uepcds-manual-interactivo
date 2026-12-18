@@ -33,8 +33,10 @@ export function alDesmontar(fn) {
 /** Resuelve la ruta actual y monta la vista correspondiente. */
 export function resolver() {
   const app = document.getElementById('app');
-  const ruta = (location.hash || '#/').replace(/^#/, '') || '/';
+  const crudo = (location.hash || '#/').replace(/^#/, '') || '/';
+  const [ruta, queryString = ''] = crudo.split('?');
   const { render, parametros } = buscarRuta(ruta);
+  window.__consultaRuta = new URLSearchParams(queryString);
 
   // Limpieza de la vista anterior (evita fugas de memoria)
   if (typeof limpiezaActual === 'function') {
