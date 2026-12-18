@@ -8,6 +8,7 @@ import { datos } from '../core/estado.js';
 import { escapar } from '../core/utils.js';
 import { icono } from '../core/icons.js';
 import { entradaEscalonada } from '../core/utils.js';
+import { VIDEO_GUIDES, videoPorCategoria } from '../core/video-guides.js';
 
 const ICONOS_CATEGORIA = { so: 'cpu', of: 'table', av: 'shield-check', ic: 'info' };
 
@@ -138,9 +139,22 @@ export async function renderFicha(app, codigo) {
 
         <div class="ficha-seccion">
           <h3>${icono('qr-code')} Recurso de apoyo oficial</h3>
-          <p style="margin-bottom:12px">${escapar(ficha.recurso.titulo)}. Escanea el código con el teléfono para abrir el documento oficial, o consulta la galería de recursos.</p>
-          <div class="qr-ficha" data-url="${escapar(ficha.recurso.url)}" id="qr-ficha"></div>
+          <p style="margin-bottom:12px">${escapar(ficha.recurso.titulo)}. Escanea el código con el teléfono para abrir el documento oficial, o usa el botón directo.</p>
+          <div class="qr-ficha" id="qr-ficha"></div>
+          <div style="margin-top:10px">
+            <a class="boton boton-secundario boton-pequeno" href="${escapar(ficha.recurso.url)}" target="_blank" rel="noopener noreferrer">${icono('arrow-right')} Abrir recurso oficial</a>
+          </div>
           <p class="fuente-ficha" style="margin-top:10px">Fuente oficial citada: <a href="${escapar(ficha.fuente)}" target="_blank" rel="noopener noreferrer">${escapar(ficha.fuente)}</a></p>
+        </div>
+
+        <div class="ficha-seccion">
+          <h3>${icono('play-circle')} Video guía de apoyo</h3>
+          <p style="margin-bottom:12px">Escanea el código QR para ver un video de apoyo relacionado con esta categoría, o ábrelo directamente en YouTube.</p>
+          <div class="qr-ficha" id="qr-video-ficha"></div>
+          <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap">
+            <a class="boton boton-primario boton-pequeno" id="btn-video-ficha" href="#" target="_blank" rel="noopener noreferrer">${icono('play-circle')} Ver video guía</a>
+            <a class="boton boton-secundario boton-pequeno" href="${escapar(VIDEO_GUIDES.general)}" target="_blank" rel="noopener noreferrer">${icono('play-circle')} Video general de fallas</a>
+          </div>
         </div>
 
         <div class="ficha-seccion">
@@ -160,10 +174,16 @@ export async function renderFicha(app, codigo) {
   // Exportación de la ficha a PDF vía impresión
   app.querySelector('#btn-pdf').addEventListener('click', () => window.print());
 
-  // QR en cliente para el recurso de apoyo
+  // QR en cliente para el recurso de apoyo y el video guía
   const contenedorQR = app.querySelector('#qr-ficha');
+  const contenedorQRVideo = app.querySelector('#qr-video-ficha');
+  const urlVideo = videoPorCategoria(ficha.categoria);
+  const btnVideo = app.querySelector('#btn-video-ficha');
+  if (btnVideo) btnVideo.href = urlVideo;
+
   try {
     const QRCode = (await import('qrcode')).default;
+
     const lienzo = document.createElement('canvas');
     await QRCode.toCanvas(lienzo, ficha.recurso.url, { width: 128, margin: 1, color: { dark: '#7C3A0B', light: '#FFFFFF' } });
     contenedorQR.appendChild(lienzo);
@@ -176,7 +196,25 @@ export async function renderFicha(app, codigo) {
     enlace.style.wordBreak = 'break-all';
     enlace.style.color = 'var(--text-muted)';
     contenedorQR.appendChild(enlace);
+
+    if (contenedorQRVideo) {
+      const lienzoVideo = document.createElement('canvas');
+      await QRCode.toCanvas(lienzoVideo, urlVideo, { width: 128, margin: 1, color: { dark: '#7C3A0B', light: '#FFFFFF' } });
+      contenedorQRVideo.appendChild(lienzoVideo);
+      const enlaceVideo = document.createElement('a');
+      enlaceVideo.href = urlVideo;
+      enlaceVideo.target = '_blank';
+      enlaceVideo.rel = 'noopener noreferrer';
+      enlaceVideo.textContent = urlVideo;
+      enlaceVideo.style.fontSize = '0.8rem';
+      enlaceVideo.style.wordBreak = 'break-all';
+      enlaceVideo.style.color = 'var(--text-muted)';
+      contenedorQRVideo.appendChild(enlaceVideo);
+    }
   } catch (error) {
     contenedorQR.innerHTML = `<a class="boton boton-secundario boton-pequeno" href="${escapar(ficha.recurso.url)}" target="_blank" rel="noopener noreferrer">Abrir el recurso oficial</a>`;
+    if (contenedorQRVideo) {
+      contenedorQRVideo.innerHTML = `<a class="boton boton-secundario boton-pequeno" href="${escapar(urlVideo)}" target="_blank" rel="noopener noreferrer">Abrir video guía</a>`;
+    }
   }
 }

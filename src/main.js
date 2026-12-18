@@ -1,4 +1,4 @@
-/**
+﻿/**
  * main.js — Punto de entrada del sistema.
  * «Manual Técnico Interactivo para Detección y Corrección de Fallas
  * en Software — UEPCDS». Ensambla la cabecera institucional, el pie,
@@ -15,13 +15,13 @@ import * as inicio from './js/modulos/inicio.js';
 import * as diagnostico from './js/diagnostico/modulo.js';
 import * as sintomas from './js/sintomas/modulo.js';
 import * as biblioteca from './js/fichas/biblioteca.js';
-import * as manual from './js/manual/visor.js';
+import * as manualCompleto from './js/manual/visor.js';
 import * as registro from './js/registro/tabla.js';
 import * as checklist from './js/modulos/checklist.js';
 import * as validacion from './js/modulos/validacion.js';
 import * as glosario from './js/glosario/glosario.js';
 import * as recursos from './js/qr/qr.js';
-import * as acerca from './js/modulos/acerca.js';
+import * as manual from './js/modulos/acerca.js';
 
 /* --- Cabecera institucional --- */
 function montarCabecera() {
@@ -36,13 +36,11 @@ function montarCabecera() {
       </a>
       <div class="enlaces-nav">
         <a href="#/">Inicio</a>
-        <a href="#/diagnostico">Diagnóstico</a>
+        <a href="#/manual">Manual</a>
         <a href="#/sintomas">Síntomas</a>
         <a href="#/fichas">Fichas</a>
-        <a href="#/manual">Manual</a>
         <a href="#/registro">Registro</a>
         <a href="#/glosario">Glosario</a>
-        <a href="#/acerca">Acerca</a>
       </div>
     </nav>`;
 }
@@ -60,22 +58,27 @@ function montarPie() {
 }
 
 /* --- Registro de rutas de los módulos ---
-   '/ficha/:codigo' usa el parámetro dinámico soportado por el router. */
+   '/ficha/:codigo' usa el parámetro dinámico soportado por el router.
+   Nota: la vista "Manual" (antes Acerca) integra objetivo, flujo y
+   retroalimentación. '/manual-completo' conserva el visor del manual
+   técnico largo por si se requiere. '/acerca' redirige a '/manual'. */
 registrar('/', inicio.render);
 registrar('/diagnostico', diagnostico.render);
 registrar('/sintomas', sintomas.render);
 registrar('/fichas', biblioteca.render);
 registrar('/ficha/:codigo', (app, codigo) => biblioteca.renderFicha(app, codigo));
 registrar('/manual', manual.render);
+registrar('/manual-completo', manualCompleto.render);
 registrar('/registro', registro.render);
 registrar('/checklist', checklist.render);
 registrar('/validacion', validacion.render);
 registrar('/glosario', glosario.render);
 registrar('/recursos', recursos.render);
-registrar('/acerca', acerca.render);
+registrar('/acerca', manual.render);
 
 /* --- Arranque: splash en cada carga y router --- */
 montarCabecera();
 montarPie();
 montarSplash();
 iniciar();
+
