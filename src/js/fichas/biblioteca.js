@@ -12,36 +12,72 @@ import { VIDEO_GUIDES, videoPorCategoria } from '../core/video-guides.js';
 
 const ICONOS_CATEGORIA = { so: 'cpu', of: 'table', av: 'shield-check', ic: 'info' };
 
-const CAPTURAS_DISPONIBLES = new Set([
-  'captura-of02-recuperacion-documentos.png'
-]);
-
 function seccionProcedimientosId(ficha) {
   return `procedimientos-${ficha.codigo.toLowerCase()}`;
 }
 
-function bloqueCaptura(ficha) {
-  const ruta = `${import.meta.env.BASE_URL}assets/capturas/${ficha.captura}`;
-  const altPorCodigo = {
-    'FT-OF-02': 'Opciones de Word/Office: Administrar documento y Recuperar documentos sin guardar'
+function altCaptura(ficha) {
+  const alts = {
+    'FT-SO-01': 'Configuración de Windows: Sistema > Almacenamiento y Sensor de almacenamiento',
+    'FT-SO-02': 'Pantalla de error de arranque de Windows con opciones de recuperación',
+    'FT-SO-03': 'Configuración de Windows Update mostrando el estado de actualizaciones',
+    'FT-OF-01': 'Panel de Programas y características para reparar Microsoft Office',
+    'FT-OF-02': 'Opciones de Word/Office: Administrar documento y Recuperar documentos sin guardar',
+    'FT-OF-03': 'Ventana de complementos COM de Office para desactivar complementos',
+    'FT-OF-04': 'Cola de impresión de Windows con documentos en espera',
+    'FT-AV-01': 'Seguridad de Windows: protección contra virus y amenazas (protección en tiempo real)',
+    'FT-AV-02': 'Protección contra virus y amenazas: elementos en cuarentena en Seguridad de Windows',
+    'FT-AV-03': 'Firewall de Windows Defender: permitir una aplicación a través del firewall',
+    'FT-IC-01': 'Mensaje de error de programa por archivo DLL faltante o incompatible',
+    'FT-IC-02': 'Configuración de red de Windows para revisar la conexión y propiedades'
   };
-  const alt = altPorCodigo[ficha.codigo] || `Captura del procedimiento: ${ficha.falla}`;
-  const disponible = CAPTURAS_DISPONIBLES.has(ficha.captura);
+  return alts[ficha.codigo] || `Captura de referencia del procedimiento: ${ficha.falla}`;
+}
 
-  if (!disponible) {
+function fallbackCapturaSvg(titulo) {
+  const t = escapar(titulo);
+  return `
+    <svg class="captura-fallback-svg" viewBox="0 0 960 420" role="img" aria-label="${t}" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="fg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FBF5F1"/>
+          <stop offset="100%" stop-color="#F2E3D8"/>
+        </linearGradient>
+      </defs>
+      <rect width="960" height="420" rx="18" fill="url(#fg)"/>
+      <rect x="36" y="36" width="888" height="348" rx="14" fill="none" stroke="#D9CFC7" stroke-dasharray="10 8"/>
+      <circle cx="480" cy="175" r="46" fill="#F7EDE6" stroke="#B45A1A" stroke-width="2"/>
+      <g fill="none" stroke="#B45A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M463 164h10l4 4h20a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6h-34a6 6 0 0 1-6-6v-28a6 6 0 0 1 6-6z"/>
+        <circle cx="480" cy="186" r="9"/>
+      </g>
+      <text x="480" y="262" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#7C3A0B">Captura no disponible</text>
+      <text x="480" y="294" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#6B7280">${t}</text>
+      <text x="480" y="324" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#6B7280">Agrega la imagen real en public/assets/capturas/ para mostrarla aquí.</text>
+    </svg>`;
+}
+
+function bloqueCaptura(ficha) {
+  const nombre = (ficha.captura || '').trim();
+  const ruta = `${import.meta.env.BASE_URL}assets/capturas/${nombre}`;
+  const alt = altCaptura(ficha);
+  const etiqueta = `Ficha ${ficha.codigo}: ${ficha.falla}`;
+
+  if (!nombre) {
     return `
-      <div class="contenedor-captura">
-        <div>
-          ${icono('camera')}
-          <p><strong>Espacio reservado para la captura real.</strong><br>Archivo esperado: <span class="metrica-mono">${escapar(ficha.captura)}</span><br>Este contenedor se completará con la captura auténtica del procedimiento.</p>
-        </div>
-      </div>`;
+      <figure class="captura-procedimiento">
+        ${fallbackCapturaSvg(etiqueta)}
+        <figcaption class="captura-pie">Referencia visual pendiente para esta ficha. La guía principal está en el procedimiento y el recurso oficial.</figcaption>
+      </figure>`;
   }
 
   return `
     <figure class="captura-procedimiento">
-      <img class="captura-procedimiento-img" src="${ruta}" alt="${escapar(alt)}" loading="lazy" />
-      <figcaption class="captura-pie">Referencia visual del procedimiento. ${escapar(alt)}.</figcaption>
+      <img class="captura-procedimiento-img" src="${ruta}" alt="${escapar(alt)}" loading="lazy" decoding="async"
+        onerror="this.hidden=true; var fb=this.nextElementSibling; if(fb){fb.hidden=false;} var cap=this.parentElement.querySelector('.captura-pie-ok'); if(cap){cap.hidden=true;} var cap2=this.parentElement.querySelector('.captura-pie-fallback'); if(cap2){cap2.hidden=false;}" />
+      <div class="captura-fallback" hidden>${fallbackCapturaSvg(etiqueta)}</div>
+      <figcaption class="captura-pie captura-pie-fallback" hidden>Captura no disponible en este equipo. La guía principal está en el procedimiento y el recurso oficial.</figcaption>
+      <figcaption class="captura-pie captura-pie-ok">Referencia visual del procedimiento. ${escapar(alt)}.</figcaption>
     </figure>`;
 }
 

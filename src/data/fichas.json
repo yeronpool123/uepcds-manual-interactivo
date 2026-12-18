@@ -30,7 +30,7 @@
         "Reiniciar el equipo al menos una vez por semana.",
         "No instalar programas innecesarios ni acumular archivos en el disco del sistema."
       ],
-      "captura": "captura-so01-almacenamiento.png",
+      "captura": "captura-so01-almacenamiento.jpg",
       "fuente": "https://support.microsoft.com/es-ve/help/4027322/windows-update-troubleshooter"
     },
     {
@@ -61,7 +61,7 @@
         "No apagar el equipo directamente con el botón de encendido mientras Windows actualiza.",
         "Mantener Windows actualizado y respaldar la información de forma periódica."
       ],
-      "captura": "captura-so02-error-arranque.png",
+      "captura": "captura-so02-error-arranque.jpg",
       "fuente": "https://support.microsoft.com/es-ve/help/4027322/windows-update-troubleshooter"
     },
     {
@@ -92,7 +92,7 @@
         "Reiniciar el equipo de forma periódica para permitir que las actualizaciones terminen de instalarse.",
         "No interrumpir el equipo mientras instala actualizaciones."
       ],
-      "captura": "captura-so03-windows-update.png",
+      "captura": "captura-so03-windows-update.jpg",
       "fuente": "https://support.microsoft.com/es-ve/help/4027322/windows-update-troubleshooter"
     },
     {
@@ -189,7 +189,7 @@
         "Expulsar correctamente las memorias USB antes de retirarlas.",
         "No cambiar manualmente la extensión de los archivos."
       ],
-      "captura": "captura-of03-abrir-y-reparar.png",
+      "captura": "captura-of03-complementos-office.png",
       "fuente": "https://support.microsoft.com/topic/7821d4b6-7c1d-4205-aa0e-a6b40c5bb88b"
     },
     {
@@ -219,7 +219,7 @@
         "No desinstalar componentes de Office por cuenta propia.",
         "Mantener Windows y Office actualizados en los equipos del laboratorio."
       ],
-      "captura": "captura-of04-reparacion-en-linea.png",
+      "captura": "captura-of04-cola-impresion.png",
       "fuente": "https://support.microsoft.com/topic/7821d4b6-7c1d-4205-aa0e-a6b40c5bb88b"
     },
     {
@@ -251,7 +251,7 @@
         "No instalar dos antivirus a la vez en el mismo equipo.",
         "Analizar toda memoria USB antes de abrir su contenido."
       ],
-      "captura": "captura-av01-proteccion-tiempo-real.png",
+      "captura": "captura-av01-windows-security.jpg",
       "fuente": "https://www.incibe.es/ciudadania/blog/microsoft-defender-el-antivirus-de-windows-tu-servicio"
     },
     {
@@ -282,7 +282,7 @@
         "Conectar los equipos del laboratorio a Internet con frecuencia para que las definiciones se renueven.",
         "No desactivar Windows Update."
       ],
-      "captura": "captura-av02-definiciones.png",
+      "captura": "captura-av02-cuarentena.png",
       "fuente": "https://www.incibe.es/ciudadania/blog/microsoft-defender-el-antivirus-de-windows-tu-servicio"
     },
     {
@@ -313,7 +313,7 @@
         "Descargar programas únicamente desde sitios oficiales.",
         "Mantener la protección en tiempo real y las definiciones siempre al día."
       ],
-      "captura": "captura-av03-historial-proteccion.png",
+      "captura": "captura-av03-firewall-app.jpg",
       "fuente": "https://www.incibe.es/ciudadania/blog/microsoft-defender-el-antivirus-de-windows-tu-servicio"
     },
     {
@@ -344,7 +344,7 @@
         "Verificar los requisitos de todo programa antes de instalarlo en los equipos del laboratorio.",
         "Instalar software únicamente desde fuentes oficiales y con autorización del docente."
       ],
-      "captura": "captura-ic01-modo-compatibilidad.png",
+      "captura": "captura-ic01-error-dll.png",
       "fuente": "https://educacion.gob.ec/wp-content/plugins/download-monitor/download.php?id=14467"
     },
     {
@@ -375,7 +375,7 @@
         "No modificar la configuración regional ni las asociaciones de archivo sin autorización.",
         "Cada usuario debe trabajar con su propia cuenta, sin alterar la configuración global del equipo."
       ],
-      "captura": "captura-ic02-configuracion-regional.png",
+      "captura": "captura-ic02-configuracion-red.jpg",
       "fuente": "https://www.canva.com/es_co/help/create-qr-code/"
     }
   ]

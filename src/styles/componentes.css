@@ -773,7 +773,8 @@
 
 /* ---------- Capturas reales de procedimiento ---------- */
 .captura-procedimiento { margin: 0; }
-.captura-procedimiento-img {
+.captura-procedimiento-img,
+.captura-fallback-svg {
   display: block;
   width: 100%;
   max-width: 760px;
@@ -783,6 +784,7 @@
   box-shadow: var(--sombra-suave);
   background: #fff;
 }
+.captura-fallback { max-width: 760px; }
 .captura-pie {
   margin-top: 10px;
   font-size: .82rem;
