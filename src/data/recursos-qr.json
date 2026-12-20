@@ -27,19 +27,19 @@
     },
     {
       "id": "R4",
-      "titulo": "Crear un código QR",
-      "organizacion": "Centro de ayuda de Canva",
-      "url": "https://www.canva.com/es_co/help/create-qr-code/",
+      "titulo": "Aplicaciones que no se abren o fallan en Windows 10/11",
+      "organizacion": "YouTube — Óscar Informática",
+      "url": "http://www.youtube.com/watch?v=ATOera0Z7ow",
       "fichas": ["FT-IC-02"],
-      "descripcion": "Guía oficial del Centro de ayuda de Canva para la creación de códigos QR, recurso usado en el diseño del manual."
+      "descripcion": "Video guía en YouTube sobre cómo resolver aplicaciones que no se abren o fallan en Windows 10/11."
     },
     {
       "id": "R5",
-      "titulo": "Estándares de aprendizaje de Bachillerato Técnico",
-      "organizacion": "MINEDUC — Ministerio de Educación del Ecuador",
-      "url": "https://educacion.gob.ec/wp-content/plugins/download-monitor/download.php?id=14467",
+      "titulo": "Cómo resolver problemas de compatibilidad en programas e instaladores en Windows",
+      "organizacion": "YouTube — eteb wesse",
+      "url": "http://www.youtube.com/watch?v=_yXwqYFblu0",
       "fichas": ["FT-IC-01"],
-      "descripcion": "Documento oficial de estándares de aprendizaje de la especialidad de Bachillerato Técnico en Informática."
+      "descripcion": "Video guía en YouTube sobre cómo resolver problemas de compatibilidad en programas e instaladores en Windows."
     }
   ]
 }

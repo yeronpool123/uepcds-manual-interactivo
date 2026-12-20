@@ -336,8 +336,8 @@
         "Si el equipo sigue en Windows 10 sin soporte, informa al soporte técnico para planificar la actualización del sistema."
       ],
       "recurso": {
-        "titulo": "Estándares de aprendizaje de Bachillerato Técnico (MINEDUC)",
-        "url": "https://educacion.gob.ec/wp-content/plugins/download-monitor/download.php?id=14467"
+        "titulo": "Video guía en YouTube — Cómo resolver problemas de compatibilidad en programas e instaladores en Windows (eteb wesse)",
+        "url": "http://www.youtube.com/watch?v=_yXwqYFblu0"
       },
       "soporte": "Solicita soporte técnico cuando la aplicación sea necesaria para clases y no funcione ni en modo compatibilidad, o cuando la solución exija cambiar la versión del sistema operativo.",
       "prevencion": [
@@ -345,7 +345,7 @@
         "Instalar software únicamente desde fuentes oficiales y con autorización del docente."
       ],
       "captura": "captura-ic01-error-dll.png",
-      "fuente": "https://educacion.gob.ec/wp-content/plugins/download-monitor/download.php?id=14467"
+      "fuente": "http://www.youtube.com/watch?v=_yXwqYFblu0"
     },
     {
       "codigo": "FT-IC-02",
@@ -367,8 +367,8 @@
         "Si el ajuste vuelve a alterarse sin intervención del usuario, ejecuta un análisis de antivirus (ficha FT-AV-03) y reporta el caso al soporte técnico."
       ],
       "recurso": {
-        "titulo": "Centro de ayuda de Canva — crear un código QR",
-        "url": "https://www.canva.com/es_co/help/create-qr-code/"
+        "titulo": "Video guía en YouTube — Aplicaciones que no se abren o fallan en Windows 10/11 (Óscar Informática)",
+        "url": "http://www.youtube.com/watch?v=ATOera0Z7ow"
       },
       "soporte": "Solicita soporte técnico si la configuración se altera de forma repetida, si varios equipos presentan la misma alteración, o si el restablecimiento exige permisos de administrador.",
       "prevencion": [
@@ -376,7 +376,7 @@
         "Cada usuario debe trabajar con su propia cuenta, sin alterar la configuración global del equipo."
       ],
       "captura": "captura-ic02-configuracion-red.jpg",
-      "fuente": "https://www.canva.com/es_co/help/create-qr-code/"
+      "fuente": "http://www.youtube.com/watch?v=ATOera0Z7ow"
     }
   ]
 }
