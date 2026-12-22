@@ -779,6 +779,7 @@
   width: 100%;
   max-width: 760px;
   height: auto;
+  object-fit: contain;
   border-radius: var(--radio-2);
   border: 1px solid var(--border-fine);
   box-shadow: var(--sombra-suave);
@@ -790,6 +791,41 @@
   font-size: .82rem;
   color: var(--text-muted);
   max-width: 760px;
+}
+.captura-galeria {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.captura-procedimiento-item {
+  position: relative;
+}
+.captura-paso-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--brand-tint);
+  border: 1px solid rgba(180, 90, 26, 0.28);
+  color: var(--brand-dark);
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+.captura-paso-titulo {
+  margin-top: 10px;
+  font-size: .86rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.45;
+}
+@media (max-width: 900px) {
+  .captura-galeria {
+    grid-template-columns: 1fr;
+  }
 }
 
 

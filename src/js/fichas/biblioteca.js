@@ -26,9 +26,9 @@ function altCaptura(ficha) {
     'FT-OF-03': 'Ventana de complementos COM de Office para desactivar complementos',
     'FT-OF-04': 'Cola de impresión de Windows con documentos en espera',
     'FT-AV-01': 'Seguridad de Windows: protección contra virus y amenazas (protección en tiempo real)',
-    'FT-AV-02': 'Protección contra virus y amenazas: elementos en cuarentena en Seguridad de Windows',
+    'FT-AV-02': 'Seguridad de Windows: Protección antivirus y contra amenazas e Iniciar acciones para actualizar definiciones',
     'FT-AV-03': 'Firewall de Windows Defender: permitir una aplicación a través del firewall',
-    'FT-IC-01': 'Mensaje de error de programa por archivo DLL faltante o incompatible',
+    'FT-IC-01': 'Modo de compatibilidad en Windows para ejecutar un programa incompatible',
     'FT-IC-02': 'Configuración de red de Windows para revisar la conexión y propiedades'
   };
   return alts[ficha.codigo] || `Captura de referencia del procedimiento: ${ficha.falla}`;
@@ -57,11 +57,43 @@ function fallbackCapturaSvg(titulo) {
     </svg>`;
 }
 
+function figuraCaptura({ src, alt, pie, paso, tituloPaso, etiquetaFallback }) {
+  const etiqueta = etiquetaFallback || alt;
+  const badgePaso = paso ? `<span class="captura-paso-badge">${escapar(paso)}</span>` : '';
+  const titulo = tituloPaso ? `<p class="captura-paso-titulo">${escapar(tituloPaso)}</p>` : '';
+  return `
+    <figure class="captura-procedimiento captura-procedimiento-item">
+      ${badgePaso}
+      <img class="captura-procedimiento-img" src="${src}" alt="${escapar(alt)}" loading="lazy" decoding="async"
+        onerror="this.hidden=true; var fb=this.nextElementSibling; if(fb){fb.hidden=false;} var cap=this.parentElement.querySelector('.captura-pie-ok'); if(cap){cap.hidden=true;} var cap2=this.parentElement.querySelector('.captura-pie-fallback'); if(cap2){cap2.hidden=false;}" />
+      <div class="captura-fallback" hidden>${fallbackCapturaSvg(etiqueta)}</div>
+      <figcaption class="captura-pie captura-pie-fallback" hidden>Captura no disponible en este equipo. La guía principal está en el procedimiento y el recurso oficial.</figcaption>
+      ${titulo}
+      <figcaption class="captura-pie captura-pie-ok">${escapar(pie)}</figcaption>
+    </figure>`;
+}
+
 function bloqueCaptura(ficha) {
+  const etiqueta = `Ficha ${ficha.codigo}: ${ficha.falla}`;
+
+  if (Array.isArray(ficha.capturas) && ficha.capturas.length > 0) {
+    const items = ficha.capturas.map((c) => {
+      const nombre = (c.archivo || '').trim();
+      const src = `${import.meta.env.BASE_URL}assets/capturas/${nombre}`;
+      const alt = c.alt || altCaptura(ficha);
+      const pie = c.titulo ? `${c.paso ? c.paso + ': ' : ''}${c.titulo}` : `Referencia visual del procedimiento. ${alt}`;
+      return figuraCaptura({ src, alt, pie, paso: c.paso, tituloPaso: c.titulo, etiquetaFallback: etiqueta });
+    }).join('');
+
+    return `
+      <div class="captura-galeria" aria-label="Capturas del procedimiento paso a paso">
+        ${items}
+      </div>`;
+  }
+
   const nombre = (ficha.captura || '').trim();
   const ruta = `${import.meta.env.BASE_URL}assets/capturas/${nombre}`;
   const alt = altCaptura(ficha);
-  const etiqueta = `Ficha ${ficha.codigo}: ${ficha.falla}`;
 
   if (!nombre) {
     return `
@@ -71,14 +103,12 @@ function bloqueCaptura(ficha) {
       </figure>`;
   }
 
-  return `
-    <figure class="captura-procedimiento">
-      <img class="captura-procedimiento-img" src="${ruta}" alt="${escapar(alt)}" loading="lazy" decoding="async"
-        onerror="this.hidden=true; var fb=this.nextElementSibling; if(fb){fb.hidden=false;} var cap=this.parentElement.querySelector('.captura-pie-ok'); if(cap){cap.hidden=true;} var cap2=this.parentElement.querySelector('.captura-pie-fallback'); if(cap2){cap2.hidden=false;}" />
-      <div class="captura-fallback" hidden>${fallbackCapturaSvg(etiqueta)}</div>
-      <figcaption class="captura-pie captura-pie-fallback" hidden>Captura no disponible en este equipo. La guía principal está en el procedimiento y el recurso oficial.</figcaption>
-      <figcaption class="captura-pie captura-pie-ok">Referencia visual del procedimiento. ${escapar(alt)}.</figcaption>
-    </figure>`;
+  return figuraCaptura({
+    src: ruta,
+    alt,
+    pie: `Referencia visual del procedimiento. ${alt}.`,
+    etiquetaFallback: etiqueta
+  });
 }
 
 

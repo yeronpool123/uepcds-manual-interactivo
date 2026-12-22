@@ -282,7 +282,7 @@
         "Conectar los equipos del laboratorio a Internet con frecuencia para que las definiciones se renueven.",
         "No desactivar Windows Update."
       ],
-      "captura": "captura-av02-cuarentena.png",
+      "captura": "captura-av02-definiciones-proteccion-nueva.png",
       "fuente": "https://www.incibe.es/ciudadania/blog/microsoft-defender-el-antivirus-de-windows-tu-servicio"
     },
     {
@@ -344,7 +344,20 @@
         "Verificar los requisitos de todo programa antes de instalarlo en los equipos del laboratorio.",
         "Instalar software únicamente desde fuentes oficiales y con autorización del docente."
       ],
-      "captura": "captura-ic01-error-dll.png",
+      "capturas": [
+        {
+          "archivo": "captura-ic01-incompatibilidad-paso-1.jpg",
+          "paso": "Paso 1",
+          "titulo": "Clic derecho en el programa → Solucionar problemas de compatibilidad",
+          "alt": "Menú contextual de Windows con la opción Solucionar problemas de compatibilidad seleccionada"
+        },
+        {
+          "archivo": "captura-ic01-incompatibilidad-paso-2.jpg",
+          "paso": "Paso 2",
+          "titulo": "Pestaña Compatibilidad → Activar modo de compatibilidad y ejecutar como administrador → Aplicar y Aceptar",
+          "alt": "Propiedades del programa en la pestaña Compatibilidad con modo de compatibilidad, ejecutar como administrador, Aplicar y Aceptar resaltados"
+        }
+      ],
       "fuente": "http://www.youtube.com/watch?v=_yXwqYFblu0"
     },
     {
