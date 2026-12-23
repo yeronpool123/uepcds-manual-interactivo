@@ -368,6 +368,7 @@
   padding: 10px 0 10px 52px;
   border-bottom: 1px dashed var(--border-fine);
   font-size: 0.96rem;
+  line-height: 1.65;
 }
 .lista-pasos > li::before {
   content: counter(pasos);
@@ -381,6 +382,48 @@
   font-family: var(--fuente-metricas);
   font-weight: 700;
   font-size: 0.9rem;
+}
+
+/* ---------- Referencia interactiva a fichas (chip inline) ---------- */
+.chip-ficha-ref {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  margin: 0 2px;
+  border-radius: 999px;
+  border: 1px solid rgba(180, 90, 26, 0.35);
+  background: var(--brand-tint);
+  color: var(--brand-dark);
+  font-size: .88em;
+  font-weight: 800;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: baseline;
+  box-shadow: 0 1px 0 rgba(124, 58, 11, 0.06);
+  transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease, color .16s ease;
+}
+.chip-ficha-ref:hover {
+  background: #F3E3D8;
+  border-color: rgba(180, 90, 26, 0.6);
+  color: #6A320A;
+  box-shadow: 0 4px 10px rgba(124, 58, 11, 0.12);
+  transform: translateY(-1px);
+}
+.chip-ficha-ref:focus-visible {
+  outline: 3px solid rgba(180, 90, 26, 0.28);
+  outline-offset: 2px;
+}
+.chip-ficha-ref .icono-lucide {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  stroke: currentColor;
+}
+.chip-ficha-ref-codigo { letter-spacing: .01em; }
+@media (max-width: 520px) {
+  .chip-ficha-ref { white-space: normal; }
 }
 .lista-simple { list-style: none; }
 .lista-simple > li { padding: 7px 0 7px 30px; position: relative; border-bottom: 1px dashed var(--border-fine); font-size: 0.94rem; }

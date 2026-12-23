@@ -16,6 +16,15 @@ function seccionProcedimientosId(ficha) {
   return `procedimientos-${ficha.codigo.toLowerCase()}`;
 }
 
+function enlaceFichaInline(texto, codigosValidos = null) {
+  const seguro = escapar(texto);
+  return seguro.replace(/\b(FT-[A-Z]{2}-\d{2})\b/g, (codigo) => {
+    if (codigosValidos && !codigosValidos.has(codigo)) return codigo;
+    const etiqueta = `Abrir ficha técnica ${codigo}`;
+    return `<a class="chip-ficha-ref" href="#/ficha/${codigo}" aria-label="${etiqueta}" title="${etiqueta}"><span class="chip-ficha-ref-codigo">${codigo}</span>${icono('arrow-right')}</a>`;
+  });
+}
+
 function altCaptura(ficha) {
   const alts = {
     'FT-SO-01': 'Configuración de Windows: Sistema > Almacenamiento y Sensor de almacenamiento',
@@ -214,6 +223,7 @@ export async function renderFicha(app, codigo) {
   }
 
   const cat = categorias.find((c) => c.id === ficha.categoria);
+  const codigosValidos = new Set(fichas.map((f) => f.codigo));
 
   app.innerHTML = `
     <section class="contenedor seccion">
@@ -234,7 +244,7 @@ export async function renderFicha(app, codigo) {
         <div class="ficha-seccion">
           <h3>${icono('alert-triangle')} Posibles causas</h3>
           <ul class="lista-simple">
-            ${ficha.causas.map((c) => `<li>${escapar(c)}</li>`).join('')}
+            ${ficha.causas.map((c) => `<li>${enlaceFichaInline(c, codigosValidos)}</li>`).join('')}
           </ul>
         </div>
 
@@ -245,7 +255,7 @@ export async function renderFicha(app, codigo) {
             <div><strong>Antes de empezar:</strong> guarda tu trabajo y, si el procedimiento modifica configuración, respalda la información importante del equipo. Nunca apliques cambios sin respaldo previo.</div>
           </div>
           <ol class="lista-pasos">
-            ${ficha.procedimiento.map((p) => `<li>${escapar(p)}</li>`).join('')}
+            ${ficha.procedimiento.map((p) => `<li>${enlaceFichaInline(p, codigosValidos)}</li>`).join('')}
           </ol>
         </div>
 
@@ -276,13 +286,13 @@ export async function renderFicha(app, codigo) {
 
         <div class="ficha-seccion">
           <h3>${icono('life-buoy')} Cuándo solicitar soporte técnico</h3>
-          <p>${escapar(ficha.soporte)}</p>
+          <p>${enlaceFichaInline(ficha.soporte, codigosValidos)}</p>
         </div>
 
         <div class="ficha-seccion">
           <h3>${icono('shield-check')} Prevención</h3>
           <ul class="lista-simple">
-            ${ficha.prevencion.map((p) => `<li>${escapar(p)}</li>`).join('')}
+            ${ficha.prevencion.map((p) => `<li>${enlaceFichaInline(p, codigosValidos)}</li>`).join('')}
           </ul>
         </div>
       </div>
